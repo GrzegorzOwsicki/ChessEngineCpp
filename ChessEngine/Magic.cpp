@@ -1,0 +1,279 @@
+#include "Magic.h"
+
+unsigned __int64* RookMasks;
+unsigned __int64* RookMagic;
+unsigned __int64* RookAttacks[64];
+
+unsigned __int64* BishopMasks;
+unsigned __int64* BishopMagic;
+unsigned __int64* BishopAttacks[64];
+
+unsigned __int64 MoveNorth(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & row8)) pos <<= 8;
+	while(!(pos & row8)) {
+		mask |= pos;
+		pos <<= 8;
+	}
+	return mask&FULL;
+}
+
+unsigned __int64 MoveSouth(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & row1)) pos >>= 8;
+	while (!(pos & row1)) {
+		mask |= pos;
+		pos>>= 8;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveEast(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & columnH)) pos <<= 1;
+	while (!(pos & columnH)) {
+		mask |= pos;
+		pos <<= 1;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveWest(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & columnA)) pos >>= 1;
+	while (!(pos & columnA)) {
+		mask |= pos;
+		pos >>= 1;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveNorthEast(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & (columnH | row8))) pos <<= 9;
+	while (!(pos & (columnH | row8))) {
+		mask |= pos;
+		pos <<= 9;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveSouthEast(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & (columnH | row1))) pos >>= 7;
+	while (!(pos & (columnH | row1))) {
+		mask |= pos;
+		pos >>= 7;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveSouthWest(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & (columnA | row1))) pos >>= 9;
+	while (!(pos & (columnA | row1))) {
+		mask |= pos;
+		pos >>= 9;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 MoveNorthWest(unsigned __int64 pos)
+{
+	unsigned __int64 mask = 0;
+	if (!(pos & (columnA | row8))) pos <<= 7;
+	while (!(pos & (columnA | row8))) {
+		mask |= pos;
+		pos <<= 7;
+	}
+	return mask & FULL;
+}
+
+unsigned __int64 GetBishopMask(unsigned __int64 pos)
+{
+	return MoveNorthEast(pos) | MoveSouthEast(pos) | MoveSouthWest(pos) | MoveNorthWest(pos);
+}
+
+unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker)
+{
+	unsigned __int64 pos = 1ULL << square;
+	unsigned __int64 attacks = 0;
+
+	while (!(pos & (row8 | columnH | bloker))) {
+		pos <<= 9;
+		attacks |= pos;
+	}
+
+	pos = 1ULL << square;
+	while (!(pos & (row1 | columnH | bloker))) {
+		pos >>= 7;
+		attacks |= pos;
+	}
+	pos = 1ULL << square;
+	while (!(pos & (row1 | columnA | bloker))) {
+		pos >>= 9;
+		attacks |= pos;
+	}
+
+	pos = 1ULL << square;
+	while (!(pos & (row8 | columnA | bloker))) {
+		pos <<= 7;
+		attacks |= pos;
+	}
+	return attacks & FULL;
+}
+
+unsigned __int64 GetRookMask(unsigned __int64 pos)
+{
+	return MoveNorth(pos) | MoveEast(pos) | MoveSouth(pos) | MoveWest(pos);
+}
+
+unsigned __int64 GetRookAttack(int square, unsigned __int64 bloker)
+{
+	unsigned __int64 pos = 1ULL << square;
+	unsigned __int64 attacks = 0;
+
+	while (!(pos & (row8 | bloker))) {
+		pos <<= 8;
+		attacks |= pos;
+	}
+
+	pos = 1ULL << square;
+	while (!(pos & (row1 | bloker))) {
+		pos >>= 8;
+		attacks |= pos;
+	}
+
+	pos = 1ULL << square;
+	while (!(pos & (columnH | bloker))) {
+		pos <<= 1;
+		attacks |= pos;
+	}
+
+	pos = 1ULL << square;
+	while (!(pos & (columnA | bloker))) {
+		pos >>= 1;
+		attacks |= pos;
+	}
+	return attacks & FULL;
+}
+
+unsigned __int64 GenerateBlocker(unsigned __int64 mask, int index)
+{
+	unsigned __int64 blocker = 0;
+	int x = 0;
+	for (int i = 0; i < 64; i++) {
+		if ((1ULL << i) & mask) {
+			if ((1ULL << x) & index) {
+				blocker |= 1ULL << i;
+			}
+			x++;
+		}
+	}
+	return blocker;
+}
+
+void GenerateRookBitboards()
+{
+	std::mt19937_64 rng(5731);
+	RookMasks = new unsigned __int64[64];
+	RookMagic = new unsigned __int64[64];
+	auto usedIndex = std::make_unique<unsigned __int64[]>(8192);
+	for (int i = 0; i < 64; i++) {
+		RookMasks[i] = GetRookMask(1ULL << i);
+		int n = __popcnt64(RookMasks[i]);
+		n = 1ULL << n;
+		auto RookBlokers = std::make_unique<unsigned __int64[]>(4096);
+		memset(RookBlokers.get(), 0xFF, 4096 * sizeof(uint64_t));
+		for (int x = 0; x < n; x++) RookBlokers[x] = GenerateBlocker(RookMasks[i],x);
+		for (int x = 0; x < 1000000; x++) {
+			bool Flag = true;
+			unsigned __int64 num = rng()&rng()&rng();
+			memset(usedIndex.get(), 0xFF, 8192 * sizeof(uint64_t));
+			for (int y = 0; y < 4096; y++) {
+				if (RookBlokers[y] != FULL) {
+					unsigned __int64 index = ((RookBlokers[y] * num) & FULL) >> 51;
+					unsigned __int64 attack = GetRookAttack(i, RookBlokers[y]);
+					if (usedIndex[index] == FULL) {
+						usedIndex[index] = attack;
+					}
+					else if(usedIndex[index] != attack) {
+						Flag = false;
+						break;
+					}
+				}
+			}
+			if (Flag) {
+				RookMagic[i] = num;
+				RookAttacks[i] = new unsigned __int64[8192];
+				for (int y = 0; y < 8192; y++) {
+					RookAttacks[i][y] = usedIndex[y];
+				}
+				break;
+			}
+		}
+	}
+}
+
+void GenerateBishopBitboards()
+{
+	std::mt19937_64 rng(5731);
+	BishopMasks = new unsigned __int64[64];
+	BishopMagic = new unsigned __int64[64];
+	auto usedIndex = std::make_unique<unsigned __int64[]>(1024);
+	for (int i = 0; i < 64; i++) {
+		BishopMasks[i] = GetBishopMask(1ULL << i);
+		int n = __popcnt64(BishopMasks[i]);
+		n = 1ULL << n;
+		auto BishopBlokers = std::make_unique<unsigned __int64[]>(512);
+		memset(BishopBlokers.get(), 0xFF, 512 * sizeof(uint64_t));
+		for (int x = 0; x < n; x++) BishopBlokers[x] = GenerateBlocker(BishopMasks[i], x);
+		for (int x = 0; x < 1000000; x++) {
+			bool Flag = true;
+			unsigned __int64 num = rng() & rng() & rng();
+			memset(usedIndex.get(), 0xFF, 1024 * sizeof(uint64_t));
+			for (int y = 0; y < 512; y++) {
+				if (BishopBlokers[y] != FULL) {
+					unsigned __int64 index = ((BishopBlokers[y] * num) & FULL) >> 54;
+					unsigned __int64 attack = GetBishopAttack(i, BishopBlokers[y]);
+					if (usedIndex[index] == FULL) {
+						usedIndex[index] = attack;
+					}
+					else if (usedIndex[index] != attack) {
+						Flag = false;
+						break;
+					}
+				}
+			}
+			if (Flag) {
+				BishopMagic[i] = num;
+				BishopAttacks[i] = new unsigned __int64[1024];
+				for (int y = 0; y < 1024; y++) {
+					BishopAttacks[i][y] = usedIndex[y];
+				}
+				break;
+			}
+		}
+	}
+}
+
+void freeMemory() {
+	delete[] RookMagic;
+	delete[] RookMasks;
+	for (int i = 0; i < 64; i++) {
+		delete[] RookAttacks[i];
+	}
+	delete[] BishopMagic;
+	delete[] BishopMasks;
+	for (int i = 0; i < 64; i++) {
+		delete[] BishopAttacks[i];
+	}
+}
+
