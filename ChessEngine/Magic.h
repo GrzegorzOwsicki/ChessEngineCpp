@@ -15,6 +15,7 @@ unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker);
 unsigned __int64 GetRookMask(unsigned __int64 pos);
 unsigned __int64 GetRookAttack(int square,unsigned __int64 bloker);
 unsigned __int64 GenerateBlocker(unsigned __int64 mask,int index);
+
 void freeMemory();
 
 extern unsigned __int64* RookMasks;
@@ -25,5 +26,15 @@ extern unsigned __int64* BishopMasks;
 extern unsigned __int64* BishopMagic;
 extern unsigned __int64* BishopAttacks[64];
 
+extern unsigned __int64* KnightAttacks;
+extern unsigned __int64* KingAttacks;
+extern unsigned __int64* WhitePawnAttacks;
+extern unsigned __int64* BlackPawnAttacks;
+
 void GenerateRookBitboards();
 void GenerateBishopBitboards();
+void GenerateKnightBitboards();
+void GenerateKingBitboards();
+void GeneratetWhitePawnBitboards();
+void GenerateBlackPawnBitboards();
+void GenerateBitboards();

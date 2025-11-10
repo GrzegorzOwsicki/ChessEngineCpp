@@ -4,30 +4,18 @@
 
 #include "Board.h"
 #include "Magic.h"
+#include "MoveGenerator.h"
+#include <chrono>
 int main()
 {
     //std::cout << "Hello World!\n";
     Board board = Board("8/8/8/8/8/8/8/8 w KQkq - 0 1 ");
-    GenerateBishopBitboards();
-    for (int i = 0; i < 64; i++) {
-        
-        int n = __popcnt64(BishopMasks[i]);
-        n = 1ULL << n;
-        unsigned __int64 RookBloker;
-        for (int x = 0; x < n; x++) {
-            RookBloker = GenerateBlocker(BishopMasks[i], x);
-            int index = ((RookBloker * BishopMagic[i]) & FULL) >> 54;
-            unsigned __int64 attack = BishopAttacks[i][index];
-            board.whiteRook = 1ULL << i;
-            board.blackBishop = attack;
-            board.whiteKing = RookBloker;
-            board.updateBoard();
-            board.display();
-            std::cout << "\n";
-        }
-        
-        
-    }
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+
+    GenerateBitboards();
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+    std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[µs]" << std::endl;
+
     freeMemory();
     //GenerateRookBitboards();
 }

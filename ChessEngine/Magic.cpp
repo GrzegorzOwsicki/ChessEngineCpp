@@ -8,6 +8,11 @@ unsigned __int64* BishopMasks;
 unsigned __int64* BishopMagic;
 unsigned __int64* BishopAttacks[64];
 
+unsigned __int64* KnightAttacks;
+unsigned __int64* KingAttacks;
+unsigned __int64* WhitePawnAttacks;
+unsigned __int64* BlackPawnAttacks;
+
 unsigned __int64 MoveNorth(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
@@ -264,6 +269,81 @@ void GenerateBishopBitboards()
 	}
 }
 
+void GenerateKnightBitboards()
+{
+	KnightAttacks = new unsigned __int64[64];
+	for (int i = 0; i < 64; i++) {
+		unsigned __int64 pos = 1ULL << i;
+		unsigned __int64 mask = 0;
+
+		if (!(pos & 18375534216072069891)) mask |= pos << 6;
+		if (!(pos & 18446463702556279041)) mask |= pos << 15;
+		if (!(pos & 18446603888132915328)) mask |= pos << 17;
+		if (!(pos & 18428941609300181184)) mask |= pos << 10;
+		if (!(pos & 13889313184910721279)) mask |= pos >> 6;
+		if (!(pos & 9259542123273846783)) mask |= pos >> 15;
+		if (!(pos & 72340172838141951)) mask |= pos >> 17;
+		if (!(pos & 217020518514230271)) mask |= pos >> 10;
+		KnightAttacks[i] = mask&FULL;
+	}
+}
+
+void GenerateKingBitboards()
+{
+	KingAttacks = new unsigned __int64[64];
+	for (int i = 0; i < 64; i++) {
+		unsigned __int64 pos = 1ULL << i;
+		unsigned __int64 mask = 0;
+		if (!(pos & row8)) mask |= pos << 8;
+		if (!(pos & row1)) mask |= pos >> 8;
+		if (!(pos & columnA)) mask |= pos >> 1;
+		if (!(pos & columnH)) mask |= pos << 1;
+		if (!(pos & (row8 | columnH))) mask |= pos << 9;
+		if (!(pos & (row1 | columnH))) mask |= pos >> 7;
+		if (!(pos & (row1 | columnA))) mask |= pos >> 9;
+		if (!(pos & (row8 | columnA)))  mask |= pos << 7;
+		KingAttacks[i] = mask;
+	}
+}
+
+void GeneratetWhitePawnBitboards()
+{
+	WhitePawnAttacks = new unsigned __int64[64];
+	for (int i = 0; i < 64; i++) {
+		unsigned __int64 pos = 1ULL << i;
+		unsigned __int64 mask = 0;
+		if (!(pos & (row8))) {
+			if (!(pos & columnH))  mask |= pos << 9;
+			if (!(pos & columnA))  mask |= pos << 7;
+		}
+		WhitePawnAttacks[i] = mask;
+	}
+}
+
+void GenerateBlackPawnBitboards()
+{
+	BlackPawnAttacks = new unsigned __int64[64];
+	for (int i = 0; i < 64; i++) {
+		unsigned __int64 pos = 1ULL << i;
+		unsigned __int64 mask = 0;
+		if (!(pos & row1)) {
+			if (!(pos & columnH)) mask |= pos >> 7;
+			if (!(pos & columnA))mask |= pos >> 9;
+		}
+		BlackPawnAttacks[i] = mask;
+	}
+}
+
+void GenerateBitboards()
+{
+	GenerateBishopBitboards();
+	GenerateRookBitboards();
+	GenerateKnightBitboards();
+	GenerateKingBitboards();
+	GeneratetWhitePawnBitboards();
+	GenerateBlackPawnBitboards();
+}
+
 void freeMemory() {
 	delete[] RookMagic;
 	delete[] RookMasks;
@@ -275,5 +355,9 @@ void freeMemory() {
 	for (int i = 0; i < 64; i++) {
 		delete[] BishopAttacks[i];
 	}
+	delete[] KnightAttacks;
+	delete[] KingAttacks;
+	delete[] BlackPawnAttacks;
+	delete[] WhitePawnAttacks;
 }
 

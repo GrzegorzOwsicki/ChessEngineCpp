@@ -1,7 +1,6 @@
 ﻿  ChessEngine.cpp
-D:\ChessEngineCpp\ChessEngine\ChessEngine\ChessEngine.cpp(14,15): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
   Magic.cpp
-D:\ChessEngineCpp\ChessEngine\ChessEngine\Magic.cpp(191,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngine\ChessEngine\Magic.cpp(233,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(196,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(238,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
   Generating Code...
-  ChessEngine.vcxproj -> D:\ChessEngineCpp\ChessEngine\x64\Debug\ChessEngine.exe
+  ChessEngine.vcxproj -> D:\ChessEngineCpp\ChessEngineCpp\x64\Debug\ChessEngine.exe
