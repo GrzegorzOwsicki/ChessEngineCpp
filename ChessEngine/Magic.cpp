@@ -204,7 +204,7 @@ void GenerateRookBitboards()
 			memset(usedIndex.get(), 0xFF, 8192 * sizeof(uint64_t));
 			for (int y = 0; y < 4096; y++) {
 				if (RookBlokers[y] != FULL) {
-					unsigned __int64 index = ((RookBlokers[y] * num) & FULL) >> 51;
+					unsigned __int64 index = ((RookBlokers[y] * num) & FULL) >> rookShift;
 					unsigned __int64 attack = GetRookAttack(i, RookBlokers[y]);
 					if (usedIndex[index] == FULL) {
 						usedIndex[index] = attack;
@@ -246,7 +246,7 @@ void GenerateBishopBitboards()
 			memset(usedIndex.get(), 0xFF, 1024 * sizeof(uint64_t));
 			for (int y = 0; y < 512; y++) {
 				if (BishopBlokers[y] != FULL) {
-					unsigned __int64 index = ((BishopBlokers[y] * num) & FULL) >> 54;
+					unsigned __int64 index = ((BishopBlokers[y] * num) & FULL) >> bishopShift;
 					unsigned __int64 attack = GetBishopAttack(i, BishopBlokers[y]);
 					if (usedIndex[index] == FULL) {
 						usedIndex[index] = attack;

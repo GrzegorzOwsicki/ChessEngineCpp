@@ -8,13 +8,17 @@
 #include <chrono>
 int main()
 {
-    //std::cout << "Hello World!\n";
-    Board board = Board("8/8/8/8/8/8/8/8 w KQkq - 0 1 ");
     std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
-
     GenerateBitboards();
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
-    std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[µs]" << std::endl;
+    std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::milliseconds>(end - begin).count() << "[ms]" << std::endl;
+    //std::cout << "Hello World!\n";
+    Board board = Board("8/8/8/8/8/8/8/8 w KQkq - 0 1 ");
+    
+
+    
+    
+    
 
     freeMemory();
     //GenerateRookBitboards();

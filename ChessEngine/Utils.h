@@ -19,3 +19,8 @@ extern unsigned __int64 columnA;
 
 extern unsigned __int64 FULL;
 extern unsigned __int64 impossibleBloker;
+
+extern int bishopShift;
+extern int rookShift;
+
+int getBitIndex(unsigned __int64 value);

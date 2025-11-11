@@ -22,17 +22,32 @@ std::map<int, char> columnsToStr{
 	{7, 'h'},
 };
 
-extern unsigned __int64 row8 = 18374686479671623680;
-extern unsigned __int64 row7 = row8 >> 8;
-extern unsigned __int64 row6 = row7 >> 8;
-extern unsigned __int64 row5 = row6 >> 8;
-extern unsigned __int64 row4 = row5 >> 8;
-extern unsigned __int64 row3 = row4 >> 8;
-extern unsigned __int64 row2 = row3 >> 8;
-extern unsigned __int64 row1 = row2 >> 8;
+unsigned __int64 row8 = 18374686479671623680;
+unsigned __int64 row7 = row8 >> 8;
+unsigned __int64 row6 = row7 >> 8;
+unsigned __int64 row5 = row6 >> 8;
+unsigned __int64 row4 = row5 >> 8;
+unsigned __int64 row3 = row4 >> 8;
+unsigned __int64 row2 = row3 >> 8;
+unsigned __int64 row1 = row2 >> 8;
 
-extern unsigned __int64 columnH = 9259542123273814144;
-extern unsigned __int64 columnA = 72340172838076673;
+unsigned __int64 columnH = 9259542123273814144;
+unsigned __int64 columnA = 72340172838076673;
 
-extern unsigned __int64 FULL = 0xFFFFFFFFFFFFFFFF;
-extern unsigned __int64 impossibleBloker = 33090;
+unsigned __int64 FULL = 0xFFFFFFFFFFFFFFFF;
+unsigned __int64 impossibleBloker = 33090;
+
+int bishopShift = 54;
+int rookShift = 51;
+
+int getBitIndex(unsigned __int64 value)
+{
+	int n = 0;
+	while (value)
+	{
+		value >>= 1;
+		n++;
+	}
+	if (n == 0) return 0;
+	return n-1;
+}

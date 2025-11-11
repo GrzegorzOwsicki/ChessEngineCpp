@@ -159,9 +159,12 @@ void Board::updateBoard()
 		else this->boardtable[i] = '.';
 		
 	}
+
 	this->whitePieces = this->whitePawn | this->whiteKnight | this->whiteBishop | this->whiteRook | this->whiteQueen | this->whiteKing;
 	this->blackPieces = this->blackPawn | this->blackKnight | this->blackBishop | this->blackRook | this->blackQueen | this->blackKing;
 	this->allPieces = this->whitePieces | this->blackPieces;
+
+	this->updateAttackTables();
 }
 
 void Board::display()
@@ -170,4 +173,92 @@ void Board::display()
 		std::cout << this->boardtable[i] << ' ';
 		if (i % 8 == 7) std::cout << '\n';
 	}
+}
+
+void Board::updateAttackTables()
+{
+	
+	unsigned __int64 piece = 0;
+	unsigned __int64 attacktable = 0;
+	int square = 0;
+	
+	unsigned __int64 pieces = (this->whiteBishop | this->whiteQueen);
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		unsigned __int64 index = (BishopMasks[square] & this->allPieces) * BishopMagic[square] >> bishopShift;
+		attacktable |= BishopAttacks[square][index];
+		pieces ^= piece;
+	}
+	pieces = (this->whiteRook | this->whiteQueen);
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		unsigned __int64 index = (RookMasks[square] & this->allPieces) * RookMagic[square] >> rookShift;
+		attacktable |= BishopAttacks[square][index];
+		pieces ^= piece;
+	}
+	pieces = this->whitePawn;
+	this->whiteSlidingAttacks = attacktable;
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		attacktable |= WhitePawnAttacks[square];
+		pieces ^= piece;
+	}
+	pieces = this->whiteKnight;
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		attacktable |= KnightAttacks[square];
+		pieces ^= piece;
+	}
+	square = getBitIndex(this->whiteKing);
+	attacktable |= KingAttacks[square];
+	this->whiteAllAttacks = attacktable;
+	
+	
+	attacktable = 0;
+	pieces = this->blackPawn;
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		unsigned __int64 index = (BishopMasks[square] & this->allPieces) * BishopMagic[square] >> bishopShift;
+		attacktable |= BishopAttacks[square][index];
+		pieces ^= piece;
+	}
+	pieces = (this->blackRook | this->blackQueen);
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		unsigned __int64 index = (RookMasks[square] & this->allPieces) * RookMagic[square] >> rookShift;
+		attacktable |= BishopAttacks[square][index];
+		pieces ^= piece;
+	}
+	pieces = this->blackPawn;
+	this->blackSlidingAttacks = attacktable;
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		attacktable |= BlackPawnAttacks[square];
+		pieces ^= piece;
+	}
+	pieces = this->blackKnight;
+	while (pieces)
+	{
+		piece = pieces & (0ULL - pieces);
+		square = getBitIndex(piece);
+		attacktable |= KnightAttacks[square];
+		pieces ^= piece;
+	}
+	square = getBitIndex(this->blackKing);
+	attacktable |= KingAttacks[square];
+	this->blackAllAttacks = attacktable;
 }

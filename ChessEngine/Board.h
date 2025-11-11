@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
+#include "Magic.h"
 class Board
 {
 public:
@@ -10,6 +11,7 @@ public:
 	void reinit();
 	void updateBoard();
 	void display();
+	void updateAttackTables();
 
 
 	unsigned __int64 whitePawn;
