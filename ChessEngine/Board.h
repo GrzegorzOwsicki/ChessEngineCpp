@@ -5,7 +5,7 @@
 class Board
 {
 public:
-	Board(std::string fen);
+	Board(std::string fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
 	~Board();
 	void setBoard(std::string fen);
 	void reinit();

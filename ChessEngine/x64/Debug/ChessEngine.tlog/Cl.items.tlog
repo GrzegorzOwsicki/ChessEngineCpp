@@ -1,6 +1,8 @@
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\ChessEngine.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\ChessEngine.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\Board.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\Game.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\Magic.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Move.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\Move.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\MoveGenerator.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\perft.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Utils.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Debug\Utils.obj

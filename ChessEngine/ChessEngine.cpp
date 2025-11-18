@@ -5,20 +5,23 @@
 #include "Board.h"
 #include "Magic.h"
 #include "MoveGenerator.h"
+#include "perft.h"
 #include <chrono>
 int main()
 {
-    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+
     GenerateBitboards();
+
+    //std::cout << "Hello World!\n";
+    // n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1 ;
+    Board board = Board("n1n5/PPPk4/8/8/8/8/4Kppp/5N1N w - - 0 1 ");
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+    int nodes = perft(&board,6);
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
     std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::milliseconds>(end - begin).count() << "[ms]" << std::endl;
-    //std::cout << "Hello World!\n";
-    Board board = Board("8/8/8/8/8/8/8/8 w KQkq - 0 1 ");
-    
+  
+    std::cout << nodes << std::endl;
 
-    
-    
-    
 
     freeMemory();
     //GenerateRookBitboards();

@@ -1,5 +1,4 @@
 #include "Utils.h"
-
 std::map<char, int> columnsToInt{
 	{'a',0},
 	{'b',1},
@@ -22,6 +21,15 @@ std::map<int, char> columnsToStr{
 	{7, 'h'},
 };
 
+std::map<int, char> promotionToStr = {
+
+	{0 , '\0'},
+	{2 , 'N'},
+	{3 , 'B'},
+	{4 , 'R'},
+	{5 , 'Q'},
+};
+
 unsigned __int64 row8 = 18374686479671623680;
 unsigned __int64 row7 = row8 >> 8;
 unsigned __int64 row6 = row7 >> 8;
@@ -40,14 +48,21 @@ unsigned __int64 impossibleBloker = 33090;
 int bishopShift = 54;
 int rookShift = 51;
 
-int getBitIndex(unsigned __int64 value)
-{
-	int n = 0;
-	while (value)
-	{
-		value >>= 1;
-		n++;
-	}
-	if (n == 0) return 0;
-	return n-1;
-}
+//Rook Castle Masks
+unsigned __int64 whiteCastleKingMask = 160;
+unsigned __int64 whiteCastleQueenMask = 9;
+unsigned __int64 blackCastleKingMask = 11529215046068469760;
+unsigned __int64 blackCastleQueenMask = 648518346341351424;
+
+//Mask for space betwwen rook and king
+unsigned __int64 whiteCastleKingBetween = 96;
+unsigned __int64 whiteCastleQueenBetween = 14;
+unsigned __int64 blackCastleKingBetween = 6917529027641081856;
+unsigned __int64 blackCastleQueenBetween = 1008806316530991104;
+
+//Squares which king pass durnig castle
+unsigned __int64 whiteCastleKingSafe = 112;
+unsigned __int64 whiteCastleQueenSafe = 28;
+unsigned __int64 blackCastleKingSafe = 8070450532247928832;
+unsigned __int64 blackCastleQueenSafe = 2017612633061982208;
+
