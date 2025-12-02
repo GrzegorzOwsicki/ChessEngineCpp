@@ -2,7 +2,7 @@
 #include "Utils.h"
 Board::Board(std::string fen)
 {
-	this->setBoard(fen);
+	setBoard(fen);
 }
 
 Board::~Board()
@@ -146,8 +146,17 @@ void Board::reinit()
 
 void Board::updateBoard()
 {
-	// used for display slows down engine heavily
-	/*
+
+
+	this->whitePieces = this->whitePawn | this->whiteKnight | this->whiteBishop | this->whiteRook | this->whiteQueen | this->whiteKing;
+	this->blackPieces = this->blackPawn | this->blackKnight | this->blackBishop | this->blackRook | this->blackQueen | this->blackKing;
+	this->allPieces = this->whitePieces | this->blackPieces;
+
+	this->updateAttackTables();
+}
+
+void Board::display()
+{
 	for (int i = 0; i < 64; i++) {
 		unsigned __int64 pos = 1ULL << i;
 		if (this->whitePawn & pos) this->boardtable[i] = 'P';
@@ -162,18 +171,9 @@ void Board::updateBoard()
 		else if (this->blackRook & pos) this->boardtable[i] = 'r';
 		else if (this->blackQueen & pos) this->boardtable[i] = 'q';
 		else if (this->blackKing & pos) this->boardtable[i] = 'k';
-		else this->boardtable[i] = '.'
-	}*/
+		else this->boardtable[i] = '.';
+	}
 
-	this->whitePieces = this->whitePawn | this->whiteKnight | this->whiteBishop | this->whiteRook | this->whiteQueen | this->whiteKing;
-	this->blackPieces = this->blackPawn | this->blackKnight | this->blackBishop | this->blackRook | this->blackQueen | this->blackKing;
-	this->allPieces = this->whitePieces | this->blackPieces;
-
-	this->updateAttackTables();
-}
-
-void Board::display()
-{
 	for (int i = 0; i < 64; i++) {
 		std::cout << this->boardtable[i] << ' ';
 		if (i % 8 == 7) std::cout << '\n';

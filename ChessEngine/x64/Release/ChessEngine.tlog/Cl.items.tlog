@@ -1,0 +1,11 @@
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\main.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\main.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Board.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Evaluate.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Game.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Magic.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Move.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Move.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\MoveGenerator.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\perft.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\PieceValueTables.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\PieceValueTables.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\UCI.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Utils.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Utils.obj

@@ -128,22 +128,28 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ChessEngine.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="Board.cpp" />
+    <ClCompile Include="Evaluate.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="Magic.cpp" />
     <ClCompile Include="Move.cpp" />
     <ClCompile Include="MoveGenerator.cpp" />
     <ClCompile Include="perft.cpp" />
+    <ClCompile Include="PieceValueTables.cpp" />
+    <ClCompile Include="UCI.cpp" />
     <ClCompile Include="Utils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
+    <ClInclude Include="Evaluate.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Magic.h" />
     <ClInclude Include="Move.h" />
     <ClInclude Include="MoveGenerator.h" />
     <ClInclude Include="perft.h" />
+    <ClInclude Include="PieceValueTables.h" />
+    <ClInclude Include="UCI.h" />
     <ClInclude Include="Utils.h" />
   </ItemGroup>
   <ItemGroup>

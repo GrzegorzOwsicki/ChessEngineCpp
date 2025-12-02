@@ -7,25 +7,20 @@
 #include "MoveGenerator.h"
 #include "perft.h"
 #include <chrono>
+#include "Evaluate.h"
+#include "Game.h"
+#include "UCI.h"
 int main()
 {
-
     GenerateBitboards();
-
-    //std::cout << "Hello World!\n";
-    // n1n5/PPPk4/8/8/8/8/4Kppp/5N1N b - - 0 1 ;
-    Board board = Board("n1n5/PPPk4/8/8/8/8/4Kppp/5N1N w - - 0 1 ");
-    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
-    int nodes = perft(&board,6);
-    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
-    std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::milliseconds>(end - begin).count() << "[ms]" << std::endl;
-  
-    std::cout << nodes << std::endl;
-
-
+    uciLoop();
     freeMemory();
+    
     //GenerateRookBitboards();
 }
+
+
+
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu

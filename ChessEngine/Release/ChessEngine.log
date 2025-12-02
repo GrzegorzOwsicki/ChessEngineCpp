@@ -1,0 +1,106 @@
+﻿  main.cpp
+  Board.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(29,21): warning C4018: '<': signed/unsigned mismatch
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(81,21): warning C4018: '<': signed/unsigned mismatch
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(100,89): warning C4554: '<<': check operator precedence for possible error; use parentheses to clarify precedence
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(194,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(203,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(214,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(222,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(227,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(238,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(247,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(257,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(265,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(270,12): error C3861: '_tzcnt_u64': identifier not found
+  Evaluate.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,17): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,52): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,88): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,123): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,160): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,197): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,17): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,52): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,88): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,123): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,160): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(8,197): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(54,26): warning C4244: 'argument': conversion from 'unsigned __int64' to 'unsigned short', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(56,14): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(59,22): warning C4244: 'argument': conversion from 'unsigned __int64' to 'unsigned short', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(61,14): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(72,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(76,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(84,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(88,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(101,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(105,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(113,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(117,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(129,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(132,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(138,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(141,15): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(152,21): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'unsigned int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(156,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(179,19): warning C4244: '=': conversion from 'unsigned __int64' to 'unsigned int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(183,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(213,16): error C3861: '_tzcnt_u64': identifier not found
+  Game.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp(326,20): warning C4018: '<': signed/unsigned mismatch
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp(352,20): warning C4018: '<': signed/unsigned mismatch
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp(376,20): warning C4018: '<': signed/unsigned mismatch
+  Magic.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(196,11): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(209,20): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(210,17): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(212,24): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(238,11): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(251,20): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(252,17): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(254,25): warning C4244: 'argument': conversion from 'unsigned __int64' to 'size_t', possible loss of data
+  Move.cpp
+  MoveGenerator.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(18,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(29,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(38,18): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(43,18): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(49,18): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(52,37): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(60,18): error C3861: '__popcnt64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(63,37): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(93,19): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(94,20): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(105,22): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(119,22): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(142,19): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(171,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(176,15): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(210,15): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(215,14): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(250,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(262,15): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(290,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(303,15): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(329,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(333,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(336,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(354,88): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(356,95): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(359,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(382,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(386,16): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(389,12): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(407,90): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(409,95): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(412,16): error C3861: '_tzcnt_u64': identifier not found
+  perft.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp(11,20): warning C4018: '<': signed/unsigned mismatch
+  PieceValueTables.cpp
+  UCI.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(197,9): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(198,7): error C3861: '_tzcnt_u64': identifier not found
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(200,19): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(200,14): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
+  Utils.cpp

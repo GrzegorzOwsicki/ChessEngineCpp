@@ -38,8 +38,8 @@ unsigned __int64 MoveSouth(unsigned __int64 pos)
 unsigned __int64 MoveEast(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & columnH)) pos <<= 1;
-	while (!(pos & columnH)) {
+	if (!(pos & columns[7])) pos <<= 1;
+	while (!(pos & columns[7])) {
 		mask |= pos;
 		pos <<= 1;
 	}
@@ -49,8 +49,8 @@ unsigned __int64 MoveEast(unsigned __int64 pos)
 unsigned __int64 MoveWest(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & columnA)) pos >>= 1;
-	while (!(pos & columnA)) {
+	if (!(pos & columns[0])) pos >>= 1;
+	while (!(pos & columns[0])) {
 		mask |= pos;
 		pos >>= 1;
 	}
@@ -60,8 +60,8 @@ unsigned __int64 MoveWest(unsigned __int64 pos)
 unsigned __int64 MoveNorthEast(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & (columnH | row8))) pos <<= 9;
-	while (!(pos & (columnH | row8))) {
+	if (!(pos & (columns[7] | row8))) pos <<= 9;
+	while (!(pos & (columns[7] | row8))) {
 		mask |= pos;
 		pos <<= 9;
 	}
@@ -71,8 +71,8 @@ unsigned __int64 MoveNorthEast(unsigned __int64 pos)
 unsigned __int64 MoveSouthEast(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & (columnH | row1))) pos >>= 7;
-	while (!(pos & (columnH | row1))) {
+	if (!(pos & (columns[7] | row1))) pos >>= 7;
+	while (!(pos & (columns[7] | row1))) {
 		mask |= pos;
 		pos >>= 7;
 	}
@@ -82,8 +82,8 @@ unsigned __int64 MoveSouthEast(unsigned __int64 pos)
 unsigned __int64 MoveSouthWest(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & (columnA | row1))) pos >>= 9;
-	while (!(pos & (columnA | row1))) {
+	if (!(pos & (columns[0] | row1))) pos >>= 9;
+	while (!(pos & (columns[0] | row1))) {
 		mask |= pos;
 		pos >>= 9;
 	}
@@ -93,8 +93,8 @@ unsigned __int64 MoveSouthWest(unsigned __int64 pos)
 unsigned __int64 MoveNorthWest(unsigned __int64 pos)
 {
 	unsigned __int64 mask = 0;
-	if (!(pos & (columnA | row8))) pos <<= 7;
-	while (!(pos & (columnA | row8))) {
+	if (!(pos & (columns[0] | row8))) pos <<= 7;
+	while (!(pos & (columns[0] | row8))) {
 		mask |= pos;
 		pos <<= 7;
 	}
@@ -111,24 +111,24 @@ unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker)
 	unsigned __int64 pos = 1ULL << square;
 	unsigned __int64 attacks = 0;
 
-	while (!(pos & (row8 | columnH | bloker))) {
+	while (!(pos & (row8 | columns[7] | bloker))) {
 		pos <<= 9;
 		attacks |= pos;
 	}
 
 	pos = 1ULL << square;
-	while (!(pos & (row1 | columnH | bloker))) {
+	while (!(pos & (row1 | columns[7] | bloker))) {
 		pos >>= 7;
 		attacks |= pos;
 	}
 	pos = 1ULL << square;
-	while (!(pos & (row1 | columnA | bloker))) {
+	while (!(pos & (row1 | columns[0] | bloker))) {
 		pos >>= 9;
 		attacks |= pos;
 	}
 
 	pos = 1ULL << square;
-	while (!(pos & (row8 | columnA | bloker))) {
+	while (!(pos & (row8 | columns[0] | bloker))) {
 		pos <<= 7;
 		attacks |= pos;
 	}
@@ -157,13 +157,13 @@ unsigned __int64 GetRookAttack(int square, unsigned __int64 bloker)
 	}
 
 	pos = 1ULL << square;
-	while (!(pos & (columnH | bloker))) {
+	while (!(pos & (columns[7] | bloker))) {
 		pos <<= 1;
 		attacks |= pos;
 	}
 
 	pos = 1ULL << square;
-	while (!(pos & (columnA | bloker))) {
+	while (!(pos & (columns[0] | bloker))) {
 		pos >>= 1;
 		attacks |= pos;
 	}
@@ -296,12 +296,12 @@ void GenerateKingBitboards()
 		unsigned __int64 mask = 0;
 		if (!(pos & row8)) mask |= pos << 8;
 		if (!(pos & row1)) mask |= pos >> 8;
-		if (!(pos & columnA)) mask |= pos >> 1;
-		if (!(pos & columnH)) mask |= pos << 1;
-		if (!(pos & (row8 | columnH))) mask |= pos << 9;
-		if (!(pos & (row1 | columnH))) mask |= pos >> 7;
-		if (!(pos & (row1 | columnA))) mask |= pos >> 9;
-		if (!(pos & (row8 | columnA)))  mask |= pos << 7;
+		if (!(pos & columns[0])) mask |= pos >> 1;
+		if (!(pos & columns[7])) mask |= pos << 1;
+		if (!(pos & (row8 | columns[7]))) mask |= pos << 9;
+		if (!(pos & (row1 | columns[7]))) mask |= pos >> 7;
+		if (!(pos & (row1 | columns[0]))) mask |= pos >> 9;
+		if (!(pos & (row8 | columns[0])))  mask |= pos << 7;
 		KingAttacks[i] = mask;
 	}
 }
@@ -313,8 +313,8 @@ void GeneratetWhitePawnBitboards()
 		unsigned __int64 pos = 1ULL << i;
 		unsigned __int64 mask = 0;
 		if (!(pos & (row8))) {
-			if (!(pos & columnH))  mask |= pos << 9;
-			if (!(pos & columnA))  mask |= pos << 7;
+			if (!(pos & columns[7]))  mask |= pos << 9;
+			if (!(pos & columns[0]))  mask |= pos << 7;
 		}
 		WhitePawnAttacks[i] = mask;
 	}
@@ -327,8 +327,8 @@ void GenerateBlackPawnBitboards()
 		unsigned __int64 pos = 1ULL << i;
 		unsigned __int64 mask = 0;
 		if (!(pos & row1)) {
-			if (!(pos & columnH)) mask |= pos >> 7;
-			if (!(pos & columnA))mask |= pos >> 9;
+			if (!(pos & columns[7])) mask |= pos >> 7;
+			if (!(pos & columns[0]))mask |= pos >> 9;
 		}
 		BlackPawnAttacks[i] = mask;
 	}

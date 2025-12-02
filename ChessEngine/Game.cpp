@@ -59,27 +59,22 @@ void makeMove(Board* board, Move* move)
 
 
 		if (move->capture) {
-			if (dest & (board->blackPawn | board->posibleEnPassant)) {
-				move->capture = 1;
+			if (move->capture == 1) {
 				if (!move->enPassant) board->blackPawn ^= dest;
 				else if (move->enPassant == 1) board->blackPawn ^= dest >> 8;
 			}
-			else if (dest & board->blackKnight) {
-				move->capture = 2;
+			else if (move->capture == 2) {
 				board->blackKnight ^= dest;
 			}
-			else if (dest & board->blackBishop) {
-				move->capture = 3;
+			else if (move->capture == 3) {
 				board->blackBishop ^= dest;
 			}
-			else if (dest & board->blackRook) {
-				move->capture = 4;
+			else if (move->capture == 4) {
 				if (move->to == 56) board->blackCastleQueen = false;
 				if (move->to == 63) board->blackCastleKing = false;
 				board->blackRook ^= dest;
 			}
-			else if (dest & board->blackQueen) {
-				move->capture = 5;
+			else if (move->capture == 5) {
 				board->blackQueen ^= dest;
 			}
 			//board->blackPieces ^= dest;
@@ -141,27 +136,22 @@ void makeMove(Board* board, Move* move)
 
 
 		if (move->capture) {
-			if (dest & (board->whitePawn | board->posibleEnPassant)) {
-				move->capture = 1;
+			if (move->capture == 1) {
 				if (!move->enPassant) board->whitePawn ^= dest;
 				else if (move->enPassant == 1) board->whitePawn ^= dest << 8;
 			}
-			else if (dest & board->whiteKnight) {
-				move->capture = 2;
+			else if (move->capture == 2) {
 				board->whiteKnight ^= dest;
 			}
-			else if (dest & board->whiteBishop) {
-				move->capture = 3;
+			else if (move->capture == 3) {
 				board->whiteBishop ^= dest;
 			}
-			else if (dest & board->whiteRook) {
-				move->capture = 4;
+			else if (move->capture == 4) {
 				board->whiteRook ^= dest;
 				if (move->to == 7) board->whiteCastleKing = false;
 				if (move->to == 0) board->whiteCastleQueen = false;
 			}
-			else if (dest & board->whiteQueen) {
-				move->capture = 5;
+			else if (move->capture == 5) {
 				board->whiteQueen ^= dest;
 			}
 			//board->whitePieces ^= dest;
@@ -325,5 +315,121 @@ void unMove(Board* board, Move* move)
 	board->updateBoard();
 }
 
+int negaMax(Board* board, int depth,int alfa,int beta)
+{
+	if (depth == 0) return quiescence(board, alfa, beta);
+	std::vector<Move> moves;
+	GenerateMoves(board, &moves);
+	mvv_lva(&moves);
+	if (moves.size() == 0) {
+		if (CheckCheks(board) != FULL) return -9999999;
+		else return 0;
+	}
+	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	unsigned __int64 enpassantstack = board->posibleEnPassant;
+	for (int i = 0; i < moves.size(); i++) {
+		makeMove(board, &moves[i]);
+		int eval = -negaMax(board, depth - 1,-beta,-alfa);
+
+		unMove(board, &moves[i]);
+		board->whiteCastleKing = stack[0];
+		board->whiteCastleQueen = stack[1];
+		board->blackCastleKing = stack[2];
+		board->blackCastleQueen = stack[3];
+		board->posibleEnPassant = enpassantstack;
+		if (eval > alfa) alfa = eval;
+		if (alfa >= beta) break;
+	}
+	return alfa;
+}
+
+Move movePicker(Board* board, int depth)
+{
+	std::vector<Move> moves;
+	int max = -999999;
+
+	GenerateMoves(board, &moves);
+	mvv_lva(&moves);
+	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	unsigned __int64 enpassantstack = board->posibleEnPassant;
+	if (moves.size() == 0) return Move(-1,-1,-1);
+	
+	Move bestmove = moves[0];
+	for (int i = 0; i < moves.size(); i++) {
+		makeMove(board, &moves[i]);
+		int eval = -negaMax(board, depth - 1,-999999,999999);
+		if (eval > max) 
+		{
+			max = eval;
+			bestmove = moves[i];
+		}
+		unMove(board, &moves[i]);
+		board->whiteCastleKing = stack[0];
+		board->whiteCastleQueen = stack[1];
+		board->blackCastleKing = stack[2];
+		board->blackCastleQueen = stack[3];
+		board->posibleEnPassant = enpassantstack;
+	}
+	return bestmove;
+}
+
+int quiescence(Board* board,int alfa,int beta, int depth) {
+	std::vector<Move> moves;
+	GenerateCaptures(board, &moves);
+	mvv_lva(&moves);
+	if (moves.size() == 0 || depth == 0) return evaluate(board);
+	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	unsigned __int64 enpassantstack = board->posibleEnPassant;
+	for (int i = 0; i < moves.size(); i++) {
+		makeMove(board, &moves[i]);
+		int eval = -quiescence(board, -beta, -alfa, depth-1);
+		unMove(board, &moves[i]);
+		board->whiteCastleKing = stack[0];
+		board->whiteCastleQueen = stack[1];
+		board->blackCastleKing = stack[2];
+		board->blackCastleQueen = stack[3];
+		board->posibleEnPassant = enpassantstack;
+		if (eval > alfa) alfa = eval;
+		if (alfa >= beta) break;
+	}
+	return alfa;
+}
+
+int mvv_lvaTable[6][6] = {
+	{0,0,0,0,0,0},
+	{6,5,4,3,2,1},
+	{12,11,10,9,8,7},
+	{18,17,16,15,14,13},
+	{24,23,22,21,20,19},
+	{30,29,28,27,26,25},
+};
+
+void mvv_lva(std::vector<Move>* moves) {
+	if (moves->size() == 0) return ;
+	int i = 1;
+	int v = 5;
+	int a = 1;
+	std::vector<Move> newmoves;
+	newmoves.push_back((*moves)[0]);
+	while (i < moves->size())
+	{
+		int x = 0;
+		int captureValue = mvv_lvaTable[(*moves)[i].capture][(*moves)[i].piece];
+		bool flag = false;
+		while (x < newmoves.size()) {
+			if (captureValue > mvv_lvaTable[newmoves[x].capture][newmoves[x].piece])
+			{
+				newmoves.insert(newmoves.begin() + x, (*moves)[i]);
+				flag = true;
+				break;
+			}
+			
+			else x++;
+		}
+		if (!flag) newmoves.push_back((*moves)[i]);
+		i++;
+	}
+	(*moves) = newmoves;
+}
 
 

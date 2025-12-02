@@ -24,11 +24,13 @@ std::map<int, char> columnsToStr{
 std::map<int, char> promotionToStr = {
 
 	{0 , '\0'},
-	{2 , 'N'},
-	{3 , 'B'},
-	{4 , 'R'},
-	{5 , 'Q'},
+	{2 , 'n'},
+	{3 , 'b'},
+	{4 , 'r'},
+	{5 , 'q'},
 };
+
+
 
 unsigned __int64 row8 = 18374686479671623680;
 unsigned __int64 row7 = row8 >> 8;
@@ -41,6 +43,8 @@ unsigned __int64 row1 = row2 >> 8;
 
 unsigned __int64 columnH = 9259542123273814144;
 unsigned __int64 columnA = 72340172838076673;
+
+extern unsigned __int64 columns[8] = { 72340172838076673,72340172838076673 << 1,72340172838076673 << 2,72340172838076673 << 3,72340172838076673 << 4, 72340172838076673 << 5, 72340172838076673 << 6, 72340172838076673 << 7 };
 
 unsigned __int64 FULL = 0xFFFFFFFFFFFFFFFF;
 unsigned __int64 impossibleBloker = 33090;

@@ -1,10 +1,11 @@
 #pragma once
 #include <string>
 #include "Utils.h"
+#include "Board.h"
 class Move
 {
 public:
-	Move(int from, int to, int piece, int capture = 0, int promotion = 0, int enPassant = 0,int castle = 0);
+	Move(int from, int to, int piece, int capture = 0, int promotion = 0, int enPassant = 0,int castle = 0, unsigned __int64 check =0);
 	int from;
 	int  to;
 	int piece;
@@ -12,6 +13,9 @@ public:
 	int promotion;
 	int enPassant;
 	int castle;
+	unsigned __int64 check;
 	std::string toString();
 };
+
+int indentifyCapture(Board* board, unsigned __int64 attack);
 

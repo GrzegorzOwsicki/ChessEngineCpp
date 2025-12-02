@@ -17,8 +17,7 @@ extern unsigned __int64 row3;
 extern unsigned __int64 row2;
 extern unsigned __int64 row1;
 
-extern unsigned __int64 columnH;
-extern unsigned __int64 columnA;
+extern unsigned __int64 columns[8];
 
 extern unsigned __int64 FULL;
 extern unsigned __int64 impossibleBloker;

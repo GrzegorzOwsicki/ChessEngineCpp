@@ -1,2 +1,4 @@
-﻿  ChessEngine.cpp
+﻿  UCI.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(202,19): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(202,14): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
   ChessEngine.vcxproj -> D:\ChessEngineCpp\ChessEngineCpp\x64\Debug\ChessEngine.exe
