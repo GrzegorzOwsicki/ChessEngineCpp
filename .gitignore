@@ -7,3 +7,14 @@
 /.vs
 ChessEngine/ChessEngine.vcxproj
 ChessEngine/ChessEngine.vcxproj.filters
+x64/Release/ChessEngine.exe
+x64/Release/ChessEngine.exe
+ChessEngine/x64/Release/ChessEngine.iobj
+ChessEngine/x64/Release/ChessEngine.ipdb
+ChessEngine/x64/Release/ChessEngine.log
+ChessEngine/x64/Release/ChessEngine.tlog/CL.command.1.tlog
+*.pdb
+*.exe
+*.obj
+*.tlog
+*.log

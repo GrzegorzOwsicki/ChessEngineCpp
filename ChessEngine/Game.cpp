@@ -317,7 +317,7 @@ void unMove(Board* board, Move* move)
 
 int negaMax(Board* board, int depth, int alfa, int beta, int ply)
 {
-	if (depth == 0) return quiescence(board, alfa, beta);
+	if (depth == 0) return quiescence(board, alfa, beta,2,ply);
 	std::vector<Move> moves;
 	GenerateMoves(board, &moves);
 	mvv_lva(&moves);
@@ -399,7 +399,7 @@ Move movePicker(Board* board, int depth)
 	return bestmove;
 }
 
-int quiescence(Board* board, int alfa, int beta, int depth) {
+int quiescence(Board* board, int alfa, int beta, int depth,int ply) {
 	std::vector<Move> moves;
 	GenerateCaptures(board, &moves);
 	mvv_lva(&moves);
@@ -416,7 +416,7 @@ int quiescence(Board* board, int alfa, int beta, int depth) {
 	unsigned __int64 enpassantstack = board->posibleEnPassant;
 	for (int i = 0; i < moves.size(); i++) {
 		makeMove(board, &moves[i]);
-		int eval = -quiescence(board, -beta, -alfa, depth - 1);
+		int eval = -quiescence(board, -beta, -alfa, depth - 1,ply+ 1);
 		unMove(board, &moves[i]);
 		board->whiteCastleKing = stack[0];
 		board->whiteCastleQueen = stack[1];

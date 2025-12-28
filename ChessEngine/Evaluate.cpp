@@ -3,7 +3,18 @@
 int evaluate(Board* board)
 {
 	
-	
+	unsigned __int64 legalmovesWhite = FULL;
+	unsigned __int64 legalmovesBlack = FULL;
+
+	if (board->MoveWhite) {
+		legalmovesWhite = CheckCheks(board);
+		if (!legalmovesWhite) return -MATE;
+	}
+	else {
+		legalmovesWhite = CheckCheks(board);
+		if (!legalmovesBlack) return -MATE;
+	}
+
 	short int wK = __popcnt64(board->whiteKing), 
 		wQ = PieceValue(board,board->whiteQueen,true),
 		wR = PieceValue(board, board->whiteRook, true),
@@ -32,11 +43,7 @@ int evaluate(Board* board)
 	positionalValue += positionValue(board->whiteKing, WhiteKingValuesMiddle);
 	positionalValue += positionValue(board->blackKing, BlackKingValuesMiddle);
 
-	unsigned __int64 legalmovesWhite = FULL;
-	unsigned __int64 legalmovesBlack = FULL;
-
-	if (board->MoveWhite) legalmovesWhite = CheckCheks(board);
-	else legalmovesWhite = CheckCheks(board);
+	
 
 	int materialScore = 9*(wQ - bQ) +
 		5*(wR - bR) +
