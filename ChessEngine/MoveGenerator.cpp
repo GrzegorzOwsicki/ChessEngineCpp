@@ -459,6 +459,8 @@ void GenerateBlackPawnmoves(Board* board, std::vector<Move>* moves, unsigned __i
 void GenerateMoves(Board* board, std::vector<Move>* moves)
 {	
 	unsigned __int64 legalmoves = CheckCheks(board);
+	GenerateKingMoves(board, moves);
+	if (!legalmoves) return;
 	if (board->MoveWhite) {
 		GenerateWhitePawnmoves(board, moves,legalmoves);
 	}
@@ -469,7 +471,7 @@ void GenerateMoves(Board* board, std::vector<Move>* moves)
 	GenerateBishopMoves(board, moves, legalmoves);
 	GenerateRookMoves(board, moves, legalmoves);
 	GenerateQueenMoves(board, moves, legalmoves);
-	GenerateKingMoves(board, moves);
+	
 }
 
 void GenerateCaptures(Board* board, std::vector<Move>* moves)

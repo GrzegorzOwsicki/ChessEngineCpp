@@ -41,7 +41,11 @@ int evaluate(Board* board)
 	int materialScore = 9*(wQ - bQ) +
 		5*(wR - bR) +
 		3*(wB + wN - bB - bN) +
-		3*(wP - bP);
+		1*(wP - bP);
+
+	if (board->MoveWhite && (CheckCheks(board) != FULL)) materialScore -= 1000;
+	else if (!board->MoveWhite && (CheckCheks(board) != FULL)) materialScore += 1000;
+
 	int mobility = 0;
 	
 	mobility += KingMobility(board);
@@ -52,6 +56,7 @@ int evaluate(Board* board)
 	
 	int whoToMove = 1;
 	if (!board->MoveWhite) whoToMove = -1;
+
 
 	int development = lightDevelopment(board);
 
@@ -240,7 +245,7 @@ int PieceValue(Board* board, unsigned __int64 pieces, bool White)
 		unsigned __int64 piece = pieces & (0ULL - pieces);
 		value += 1;
 		if (piece & enemyAttacks) {
-			if (piece & myAttacks) value -= 1;
+			if (!(piece & myAttacks)) value -= 1;
 		}
 		pieces ^= piece;
 			
@@ -253,32 +258,10 @@ int lightDevelopment(Board* board){
 	unsigned __int64 line = board->whiteBishop & board->whiteKnight;
 	line &= row1;
 	short int  n = __popcnt64(line);
-	developmnetBonus -= n * 100;
+	developmnetBonus -= n * 150;
 	line = board->blackBishop & board->blackKnight;
-	line &= row1;
+	line &= row8;
 	n = __popcnt64(line);
-	developmnetBonus += n * 100;
-	unsigned __int64 pieces = board->whiteRook;
-	while (pieces)
-	{
-		unsigned __int64 rook = pieces & (0ULL - pieces);
-		line = columns[rook % 8];
-		line ^= board->blackAllAttacks | (board->whitePieces^board->whiteRook);
-		n = __popcnt64(line);
-		developmnetBonus += n * 10;
-		pieces ^= rook;
-	}
-	pieces = board->blackRook;
-	while (pieces)
-	{
-		unsigned __int64 rook = pieces & (0ULL - pieces);
-		line = columns[rook % 8];
-		line ^= board->whiteAllAttacks | (board->blackPieces ^ board->blackRook);
-		n = __popcnt64(line);
-		developmnetBonus -= n * 10;
-		pieces ^= rook;
-	}
+	developmnetBonus += n * 150;
 	return developmnetBonus;
-
-
 }

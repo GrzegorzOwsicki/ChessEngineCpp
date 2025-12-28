@@ -13,7 +13,6 @@ public:
 	void display();
 	void updateAttackTables();
 
-
 	unsigned __int64 whitePawn;
 	unsigned __int64 whiteKnight;
 	unsigned __int64 whiteBishop;

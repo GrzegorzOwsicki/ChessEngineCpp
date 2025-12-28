@@ -12,6 +12,8 @@ unsigned __int64* KnightAttacks;
 unsigned __int64* KingAttacks;
 unsigned __int64* WhitePawnAttacks;
 unsigned __int64* BlackPawnAttacks;
+unsigned __int64* between[64];
+
 
 unsigned __int64 MoveNorth(unsigned __int64 pos)
 {
@@ -342,6 +344,42 @@ void GenerateBitboards()
 	GenerateKingBitboards();
 	GeneratetWhitePawnBitboards();
 	GenerateBlackPawnBitboards();
+	GenerateBetweenTables();
+}
+
+void GenerateBetweenTables()
+{
+	for (int i = 0; i < 64; i++) {
+		between[i] = new unsigned __int64[64];
+		unsigned __int64 ibitmap = 1ULL << i;
+		for (int x = 0; x < 64; x++) {
+			unsigned __int64 xbitmap = 1ULL << x;
+			unsigned __int64 imask = RookMasks[i]&xbitmap;
+			unsigned __int64 xmask;
+			imask = (imask * RookMagic[i]) >> rookShift;
+			imask = RookAttacks[i][imask];
+			if (imask&xbitmap) {
+				xmask = RookMasks[x] & ibitmap;
+				xmask = (xmask * RookMagic[x]) >> rookShift;
+				xmask = RookAttacks[x][xmask];
+				between[i][x] = (imask & xmask) | xbitmap;
+				continue;
+			}
+
+			imask = BishopMasks[i] & xbitmap;
+			imask = (imask * BishopMagic[i]) >> bishopShift;
+			imask = BishopAttacks[i][imask];
+
+			if (imask & xbitmap) {
+				xmask = BishopMasks[x] & ibitmap;
+				xmask = (xmask * BishopMagic[x]) >> bishopShift;
+				xmask = BishopAttacks[x][xmask];
+				between[i][x] = (imask & xmask) | xbitmap;
+				continue;
+			}
+			between[i][x] = FULL;
+		}
+	}
 }
 
 void freeMemory() {
@@ -359,5 +397,7 @@ void freeMemory() {
 	delete[] KingAttacks;
 	delete[] BlackPawnAttacks;
 	delete[] WhitePawnAttacks;
+	for (int i = 0; i < 64; i++) {
+		delete[] between[i];
+	}
 }
-

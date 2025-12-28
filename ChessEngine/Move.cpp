@@ -18,3 +18,5 @@ int indentifyCapture(Board* board, unsigned __int64 attack) {
 	else if (attack & (board->whiteQueen | board->blackQueen)) capture = 5;
 	return capture;
 }
+
+

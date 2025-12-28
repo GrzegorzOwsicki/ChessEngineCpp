@@ -1,0 +1,9 @@
+/ChessEngine/x64
+/ChessEngine/Release
+/.vs
+/Release
+/x64
+/ChessEngine.sln
+/.vs
+ChessEngine/ChessEngine.vcxproj
+ChessEngine/ChessEngine.vcxproj.filters

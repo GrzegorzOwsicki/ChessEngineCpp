@@ -3,7 +3,10 @@ int perft(Board* board, int depth, int divide)
 {
 	int nodes = 0;
 	int totalNodes = 0;
-	if (depth == 0) return 1;
+	if (depth == 0) 
+	{	
+		return 1;
+	}
 	std::vector<Move> moves;
 	GenerateMoves(board, &moves);
 	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
@@ -46,6 +49,7 @@ int readfile()
 	std::string line = "_";
 	int n = 0;
 	unsigned long long int total = 0;
+	unsigned long long int expectedtotal = 0;
 	if (perftfile.is_open()) {
 		while (std::getline(perftfile, line))
 		{
@@ -65,14 +69,15 @@ int readfile()
 			long long int nodes;
 			nodes = perft(&board, parts.size()-1);
 			total += nodes;
-			if (expectedNumber == nodes) std::cout << "all good" << '\n';
+			expectedtotal += expectedNumber;
+			if (expectedNumber == nodes) std::cout << "Pozycja: " << parts[0] << " liczba wezlow : " << expectedNumber<<"/" << nodes << '\n';
 			else {
-				std::cout << "error at:" << linecopy << '\n';
+				std::cout << "Bl¹d na pozycji: " << parts[0] << " liczba wezlow: " << expectedNumber << "/" << nodes << '\n';
 				n++;
 			}
 		}
-		std::cout << "Found Errors: " << n << std::endl;;
-		std::cout << "total Nodes: " << total << std::endl;
+		std::cout << "Liczba bledow: " << n << std::endl;;
+		std::cout << "Znalezione wezlow: " << total << "/" << expectedtotal << std::endl;
 	}
 	return 0;
 }

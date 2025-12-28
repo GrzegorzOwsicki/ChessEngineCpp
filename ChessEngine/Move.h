@@ -19,3 +19,7 @@ public:
 
 int indentifyCapture(Board* board, unsigned __int64 attack);
 
+inline bool operator==(const Move& a, const Move& b)
+{
+	return a.from == b.from && a.to == b.to && a.promotion == b.promotion;
+}

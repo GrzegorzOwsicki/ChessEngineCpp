@@ -71,6 +71,7 @@ void uciLoop()
 			ss >> part;
 			ss >> part;
 			if (part == "depth") ss >> depth;
+			else continue;
 
 			Move move = movePicker(&board, depth);
 			std::cout << "bestmove " << move.toString() << std::endl;
@@ -90,10 +91,12 @@ void uciLoop()
 			ss >> _;
 			ss >> n;
 			auto start = std::chrono::high_resolution_clock::now();
-			std::cout << perft(&board, n, 1) << std::endl;;
+			long long int nodes = perft(&board, n, 0);
+			std::cout <<  nodes << std::endl;;
 			auto end = std::chrono::high_resolution_clock::now();
 			std::chrono::duration<double, std::milli> elapsed = end - start;
 			std::cout << "Elapsed time: " << elapsed.count() << " ms\n";
+			std::cout << long long int(1000 * (nodes / elapsed.count())) << " pozycji na sekunde" << std::endl;
 		}
 		else if (input == "test") readfile();
 		else if (input == "evaluate") std::cout << evaluate(&board) <<std::endl;

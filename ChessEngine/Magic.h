@@ -30,6 +30,7 @@ extern unsigned __int64* KnightAttacks;
 extern unsigned __int64* KingAttacks;
 extern unsigned __int64* WhitePawnAttacks;
 extern unsigned __int64* BlackPawnAttacks;
+extern unsigned __int64* between[64];
 
 void GenerateRookBitboards();
 void GenerateBishopBitboards();
@@ -38,3 +39,5 @@ void GenerateKingBitboards();
 void GeneratetWhitePawnBitboards();
 void GenerateBlackPawnBitboards();
 void GenerateBitboards();
+
+void GenerateBetweenTables();

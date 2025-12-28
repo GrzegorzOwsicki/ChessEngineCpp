@@ -40,3 +40,5 @@ extern unsigned __int64 whiteCastleKingSafe;
 extern unsigned __int64 whiteCastleQueenSafe;
 extern unsigned __int64 blackCastleKingSafe;
 extern unsigned __int64 blackCastleQueenSafe;
+
+extern int MATE;

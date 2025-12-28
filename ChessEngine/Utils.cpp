@@ -70,3 +70,5 @@ unsigned __int64 whiteCastleQueenSafe = 28;
 unsigned __int64 blackCastleKingSafe = 8070450532247928832;
 unsigned __int64 blackCastleQueenSafe = 2017612633061982208;
 
+int MATE = 1000000;
+

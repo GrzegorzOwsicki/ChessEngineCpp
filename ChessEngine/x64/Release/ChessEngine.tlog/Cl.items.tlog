@@ -7,5 +7,6 @@ D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Move.cpp;D:\ChessEngineCpp\ChessEng
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\MoveGenerator.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\perft.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\PieceValueTables.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\PieceValueTables.obj
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Transposition.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Transposition.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\UCI.obj
 D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Utils.cpp;D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\x64\Release\Utils.obj
