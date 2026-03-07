@@ -1,7 +1,7 @@
 #include "Board.h"
 #include "Utils.h"
 Board::Board(std::string fen)
-{
+{	
 	setBoard(fen);
 }
 
@@ -103,6 +103,8 @@ void Board::setBoard(std::string fen)
 
 	this->halfmoves = std::stoi(parts[4]);
 	this->moves = std::stoi(parts[5]);
+	this->repetitionMoves.clear();
+	this->ireversibleIndex = 0;
 }
 
 void Board::reinit()
@@ -140,7 +142,7 @@ void Board::reinit()
 
 	this->halfmoves = 0;
 	this->moves = 0;
-
+	this->repetitionMoves.clear();
 	for (int i = 0; i < 64; i++)this->boardtable[i] = '.';
 }
 
@@ -185,24 +187,24 @@ void Board::updateAttackTables()
 	
 	unsigned __int64 piece = 0;
 	unsigned __int64 attacktable = 0;
-	int square = 0;
+	int sq = 0;
 	
 	unsigned __int64 pieces = (this->whiteBishop | this->whiteQueen);
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		unsigned __int64 index = (BishopMasks[square] & (this->allPieces^this->blackKing)) * BishopMagic[square] >> bishopShift;
-		attacktable |= BishopAttacks[square][index];
+		sq = _tzcnt_u64(piece);
+		unsigned __int64 index = (BishopMasks[sq] & (this->allPieces^this->blackKing)) * BishopMagic[sq] >> bishopShift;
+		attacktable |= BishopAttacks[sq][index];
 		pieces ^= piece;
 	}
 	pieces = (this->whiteRook | this->whiteQueen);
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		unsigned __int64 index = (RookMasks[square] & (this->allPieces ^ this->blackKing)) * RookMagic[square] >> rookShift;
-		unsigned __int64 at = RookAttacks[square][index];
+		sq = _tzcnt_u64(piece);
+		unsigned __int64 index = (RookMasks[sq] & (this->allPieces ^ this->blackKing)) * RookMagic[sq] >> rookShift;
+		unsigned __int64 at = RookAttacks[sq][index];
 		attacktable |= at;
 		pieces ^= piece;
 	}
@@ -211,21 +213,21 @@ void Board::updateAttackTables()
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		attacktable |= WhitePawnAttacks[square];
+		sq = _tzcnt_u64(piece);
+		attacktable |= WhitePawnAttacks[sq];
 		pieces ^= piece;
 	}
 	pieces = this->whiteKnight;
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		attacktable |= KnightAttacks[square];
+		sq = _tzcnt_u64(piece);
+		attacktable |= KnightAttacks[sq];
 		pieces ^= piece;
 	}
 	if (this->whiteKing) {
-		square = _tzcnt_u64(this->whiteKing);
-		attacktable |= KingAttacks[square];
+		sq = _tzcnt_u64(this->whiteKing);
+		attacktable |= KingAttacks[sq];
 	}
 	this->whiteAllAttacks = attacktable;
 	
@@ -235,18 +237,18 @@ void Board::updateAttackTables()
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		unsigned __int64 index = (BishopMasks[square] & (this->allPieces ^ this->whiteKing)) * BishopMagic[square] >> bishopShift;
-		attacktable |= BishopAttacks[square][index];
+		sq = _tzcnt_u64(piece);
+		unsigned __int64 index = (BishopMasks[sq] & (this->allPieces ^ this->whiteKing)) * BishopMagic[sq] >> bishopShift;
+		attacktable |= BishopAttacks[sq][index];
 		pieces ^= piece;
 	}
 	pieces = (this->blackRook | this->blackQueen);
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		unsigned __int64 index = (RookMasks[square] & (this->allPieces^ this->whiteKing)) * RookMagic[square] >> rookShift;
-		attacktable |= RookAttacks[square][index];
+		sq = _tzcnt_u64(piece);
+		unsigned __int64 index = (RookMasks[sq] & (this->allPieces^ this->whiteKing)) * RookMagic[sq] >> rookShift;
+		attacktable |= RookAttacks[sq][index];
 		pieces ^= piece;
 	}
 	this->blackSlidingAttacks = attacktable;
@@ -254,21 +256,21 @@ void Board::updateAttackTables()
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		attacktable |= BlackPawnAttacks[square];
+		sq = _tzcnt_u64(piece);
+		attacktable |= BlackPawnAttacks[sq];
 		pieces ^= piece;
 	}
 	pieces = this->blackKnight;
 	while (pieces)
 	{
 		piece = pieces & (0ULL - pieces);
-		square = _tzcnt_u64(piece);
-		attacktable |= KnightAttacks[square];
+		sq = _tzcnt_u64(piece);
+		attacktable |= KnightAttacks[sq];
 		pieces ^= piece;
 	}
 	if (this->blackKing) {
-		square = _tzcnt_u64(this->blackKing);
-		attacktable |= KingAttacks[square];
+		sq = _tzcnt_u64(this->blackKing);
+		attacktable |= KingAttacks[sq];
 	}
 	this->blackAllAttacks = attacktable;
 }

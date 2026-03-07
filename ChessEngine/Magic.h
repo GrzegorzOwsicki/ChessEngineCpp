@@ -11,9 +11,9 @@ unsigned __int64 MoveSouthEast(unsigned __int64 pos);
 unsigned __int64 MoveSouthWest(unsigned __int64 pos);
 unsigned __int64 MoveNorthWest(unsigned __int64 pos);
 unsigned __int64 GetBishopMask(unsigned __int64 pos);
-unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker);
+unsigned __int64 GetBishopAttack(int sq, unsigned __int64 bloker);
 unsigned __int64 GetRookMask(unsigned __int64 pos);
-unsigned __int64 GetRookAttack(int square,unsigned __int64 bloker);
+unsigned __int64 GetRookAttack(int sq,unsigned __int64 bloker);
 unsigned __int64 GenerateBlocker(unsigned __int64 mask,int index);
 
 void freeMemory();
@@ -30,7 +30,7 @@ extern unsigned __int64* KnightAttacks;
 extern unsigned __int64* KingAttacks;
 extern unsigned __int64* WhitePawnAttacks;
 extern unsigned __int64* BlackPawnAttacks;
-extern unsigned __int64* between[64];
+
 
 void GenerateRookBitboards();
 void GenerateBishopBitboards();
@@ -40,4 +40,3 @@ void GeneratetWhitePawnBitboards();
 void GenerateBlackPawnBitboards();
 void GenerateBitboards();
 
-void GenerateBetweenTables();

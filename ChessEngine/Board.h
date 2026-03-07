@@ -49,6 +49,9 @@ public:
 
 	char boardtable[64];
 
+	std::vector<unsigned __int64> repetitionMoves;
+	int ireversibleIndex;
+
 private:
 };
 

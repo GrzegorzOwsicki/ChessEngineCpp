@@ -12,7 +12,6 @@ unsigned __int64* KnightAttacks;
 unsigned __int64* KingAttacks;
 unsigned __int64* WhitePawnAttacks;
 unsigned __int64* BlackPawnAttacks;
-unsigned __int64* between[64];
 
 
 unsigned __int64 MoveNorth(unsigned __int64 pos)
@@ -108,9 +107,9 @@ unsigned __int64 GetBishopMask(unsigned __int64 pos)
 	return MoveNorthEast(pos) | MoveSouthEast(pos) | MoveSouthWest(pos) | MoveNorthWest(pos);
 }
 
-unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker)
+unsigned __int64 GetBishopAttack(int sq, unsigned __int64 bloker)
 {
-	unsigned __int64 pos = 1ULL << square;
+	unsigned __int64 pos = 1ULL << sq;
 	unsigned __int64 attacks = 0;
 
 	while (!(pos & (row8 | columns[7] | bloker))) {
@@ -118,18 +117,18 @@ unsigned __int64 GetBishopAttack(int square, unsigned __int64 bloker)
 		attacks |= pos;
 	}
 
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (row1 | columns[7] | bloker))) {
 		pos >>= 7;
 		attacks |= pos;
 	}
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (row1 | columns[0] | bloker))) {
 		pos >>= 9;
 		attacks |= pos;
 	}
 
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (row8 | columns[0] | bloker))) {
 		pos <<= 7;
 		attacks |= pos;
@@ -142,9 +141,9 @@ unsigned __int64 GetRookMask(unsigned __int64 pos)
 	return MoveNorth(pos) | MoveEast(pos) | MoveSouth(pos) | MoveWest(pos);
 }
 
-unsigned __int64 GetRookAttack(int square, unsigned __int64 bloker)
+unsigned __int64 GetRookAttack(int sq, unsigned __int64 bloker)
 {
-	unsigned __int64 pos = 1ULL << square;
+	unsigned __int64 pos = 1ULL << sq;
 	unsigned __int64 attacks = 0;
 
 	while (!(pos & (row8 | bloker))) {
@@ -152,19 +151,19 @@ unsigned __int64 GetRookAttack(int square, unsigned __int64 bloker)
 		attacks |= pos;
 	}
 
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (row1 | bloker))) {
 		pos >>= 8;
 		attacks |= pos;
 	}
 
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (columns[7] | bloker))) {
 		pos <<= 1;
 		attacks |= pos;
 	}
 
-	pos = 1ULL << square;
+	pos = 1ULL << sq;
 	while (!(pos & (columns[0] | bloker))) {
 		pos >>= 1;
 		attacks |= pos;
@@ -344,43 +343,8 @@ void GenerateBitboards()
 	GenerateKingBitboards();
 	GeneratetWhitePawnBitboards();
 	GenerateBlackPawnBitboards();
-	GenerateBetweenTables();
 }
 
-void GenerateBetweenTables()
-{
-	for (int i = 0; i < 64; i++) {
-		between[i] = new unsigned __int64[64];
-		unsigned __int64 ibitmap = 1ULL << i;
-		for (int x = 0; x < 64; x++) {
-			unsigned __int64 xbitmap = 1ULL << x;
-			unsigned __int64 imask = RookMasks[i]&xbitmap;
-			unsigned __int64 xmask;
-			imask = (imask * RookMagic[i]) >> rookShift;
-			imask = RookAttacks[i][imask];
-			if (imask&xbitmap) {
-				xmask = RookMasks[x] & ibitmap;
-				xmask = (xmask * RookMagic[x]) >> rookShift;
-				xmask = RookAttacks[x][xmask];
-				between[i][x] = (imask & xmask) | xbitmap;
-				continue;
-			}
-
-			imask = BishopMasks[i] & xbitmap;
-			imask = (imask * BishopMagic[i]) >> bishopShift;
-			imask = BishopAttacks[i][imask];
-
-			if (imask & xbitmap) {
-				xmask = BishopMasks[x] & ibitmap;
-				xmask = (xmask * BishopMagic[x]) >> bishopShift;
-				xmask = BishopAttacks[x][xmask];
-				between[i][x] = (imask & xmask) | xbitmap;
-				continue;
-			}
-			between[i][x] = FULL;
-		}
-	}
-}
 
 void freeMemory() {
 	delete[] RookMagic;
@@ -397,7 +361,5 @@ void freeMemory() {
 	delete[] KingAttacks;
 	delete[] BlackPawnAttacks;
 	delete[] WhitePawnAttacks;
-	for (int i = 0; i < 64; i++) {
-		delete[] between[i];
-	}
+	
 }

@@ -1,95 +1,11 @@
-﻿  main.cpp
-  Board.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(18,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(24,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(100,33): warning C4554: '<<': check operator precedence for possible error; use parentheses to clarify precedence
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(194,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(203,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(214,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(222,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(227,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(238,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(247,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(257,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(265,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Board.cpp(270,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-  Evaluate.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(7,15): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'short', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(13,15): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'short', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(70,26): warning C4244: 'argument': conversion from 'unsigned __int64' to 'unsigned short', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(72,24): warning C4244: '+=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(75,22): warning C4244: 'argument': conversion from 'unsigned __int64' to 'unsigned short', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(77,24): warning C4244: '-=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(88,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(92,25): warning C4244: '+=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(100,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(104,25): warning C4244: '-=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(117,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(121,25): warning C4244: '+=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(129,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(133,25): warning C4244: '-=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(145,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(148,25): warning C4244: '+=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(154,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(157,25): warning C4244: '-=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(168,21): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'unsigned int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(172,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(195,19): warning C4244: '=': conversion from 'unsigned __int64' to 'unsigned int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(199,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(230,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(260,15): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'short', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Evaluate.cpp(264,16): warning C4244: '=': conversion from 'unsigned __int64' to 'short', possible loss of data
-  Game.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Game.cpp(409,20): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'unsigned int', possible loss of data
-  Magic.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(198,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Magic.cpp(240,9): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-  Move.cpp
-  MoveGenerator.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(18,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(29,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(98,17): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(99,18): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(110,20): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(124,20): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(148,17): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(165,31): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(171,31): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(183,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(192,13): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(176,20): warning C4101: 'cheks': unreferenced local variable
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(229,13): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(234,12): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(262,31): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(269,31): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(277,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(293,13): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(322,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(337,13): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(364,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(368,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(371,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(389,98): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(391,105): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(394,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(417,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(421,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(424,22): warning C4244: '=': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(442,100): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(444,105): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\MoveGenerator.cpp(447,14): warning C4244: 'initializing': conversion from 'unsigned __int64' to 'int', possible loss of data
-  perft.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp(60,13): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\perft.cpp(70,38): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-  Transposition.cpp
-  UCI.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(205,19): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(205,14): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
-  Utils.cpp
-D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\Utils.cpp(47,217): warning C4838: conversion from '__int64' to 'unsigned __int64' requires a narrowing conversion
+﻿  UCI.cpp
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(51,99): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(75,99): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(232,19): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
+D:\ChessEngineCpp\ChessEngineCpp\ChessEngine\UCI.cpp(232,14): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
   Generating code
-  3 of 768 functions ( 0.4%) were compiled, the rest were copied from previous compilation.
-    1 functions were new in current compilation
+  1 of 829 functions ( 0.1%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
     1 functions had inline decision re-evaluated but remain unchanged
   Finished generating code
   ChessEngine.vcxproj -> D:\ChessEngineCpp\ChessEngineCpp\x64\Release\ChessEngine.exe

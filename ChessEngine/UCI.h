@@ -6,6 +6,7 @@
 #include "Move.h"
 #include "Game.h"
 #include "perft.h"
+#include "Transposition.h"
 #include <chrono>
 
 void uciLoop();

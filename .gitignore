@@ -18,3 +18,5 @@ ChessEngine/x64/Release/ChessEngine.tlog/CL.command.1.tlog
 *.obj
 *.tlog
 *.log
+*.sln
+

@@ -5,15 +5,14 @@
 class Move
 {
 public:
-	Move(int from, int to, int piece, int capture = 0, int promotion = 0, int enPassant = 0,int castle = 0, unsigned __int64 check =0);
+	Move(int from, int to, int piece, int capture = 0, int promotion = 0, int enPassant = 0,int castle = 0);
 	int from;
-	int  to;
+	int to;
 	int piece;
 	int capture;
 	int promotion;
 	int enPassant;
 	int castle;
-	unsigned __int64 check;
 	std::string toString();
 };
 

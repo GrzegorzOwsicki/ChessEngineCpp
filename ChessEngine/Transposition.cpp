@@ -190,5 +190,5 @@ bool TTprobe(unsigned __int64 hash, int depth, int alfa, int beta, int& eval, Mo
 
 void TTStore(unsigned __int64 hash, int depth, int eval, nodeTypes type, Move bestMove) {
 	size_t index = hash & (TT_size - 1);
-	if (depth >= TT[index].depth) TT[index] = Transposition(hash, depth, bestMove, eval, type);
+	if (depth >= TT[index].depth || hash != TT[index].hash) TT[index] = Transposition(hash, depth, bestMove, eval, type);
 }

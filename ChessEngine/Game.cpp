@@ -161,6 +161,9 @@ void makeMove(Board* board, Move* move)
 	board->MoveWhite = !board->MoveWhite;
 	//board->allPieces = board->whitePieces | board->blackPieces;
 	board->posibleEnPassant = newEnPassant;
+	board->moves += 1;
+	if (move->piece == 1 || move->capture) board->halfmoves = 1;
+	else board->halfmoves += 1;
 	//board->updateAttackTables();
 	board->updateBoard();
 }
@@ -317,39 +320,56 @@ void unMove(Board* board, Move* move)
 
 int negaMax(Board* board, int depth, int alfa, int beta, int ply)
 {
-	if (depth == 0) return quiescence(board, alfa, beta,2,ply);
+	unsigned __int64 hash = ZobristHash(board);
+	short int repetition = 0;
+	for (int i = board->repetitionMoves.size() - 1; i >= board->ireversibleIndex; i--) {
+		if (hash == board->repetitionMoves[i]) 
+		{
+			repetition += 1;
+			if (repetition >= 3) return 0;
+		}
+	}
+
 	std::vector<Move> moves;
 	GenerateMoves(board, &moves);
-	mvv_lva(&moves);
-	int originalAlpha = alfa;
-	Move ttMove(0, 0, 0);
-	int tteval;
-	unsigned __int64 hash = ZobristHash(board);
-	if (TTprobe(hash, depth, alfa, beta, tteval, ttMove)) return tteval;
-	
-	auto it = std::find(moves.begin(), moves.end(), ttMove);
-	if (it != moves.end()) std::swap(moves[0], *it);
-
+	if (board->halfmoves > 100) return 0;
 	if (moves.size() == 0) {
 		if (CheckCheks(board) != FULL) return -MATE + ply;
 		else return 0;
 	}
-	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	if (depth <= 0) return quiescence(board, alfa, beta, 2, ply);
+	mvv_lva(&moves);
+	int originalAlpha = alfa;
+	Move bestMove(0, 0, 0);
+	int tteval;
+	
+	if (TTprobe(hash, depth, alfa, beta, tteval, bestMove)) return tteval;
+	
+	auto it = std::find(moves.begin(), moves.end(), bestMove);
+	if (it != moves.end()) std::swap(moves[0], *it);
+
+	
+	int stack[6] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen,board->halfmoves,board->ireversibleIndex};
 	unsigned __int64 enpassantstack = board->posibleEnPassant;
 	for (int i = 0; i < moves.size(); i++) {
 		makeMove(board, &moves[i]);
+		unsigned __int64 newhash = ZobristHash(board);
+		board->repetitionMoves.push_back(newhash);
+		if (moves[i].capture || moves[i].piece == 1) board->ireversibleIndex = board->repetitionMoves.size() - 1;
 		int eval = -negaMax(board, depth - 1, -beta, -alfa, ply +1);
-
+		board->repetitionMoves.pop_back();
 		unMove(board, &moves[i]);
 		board->whiteCastleKing = stack[0];
 		board->whiteCastleQueen = stack[1];
 		board->blackCastleKing = stack[2];
 		board->blackCastleQueen = stack[3];
+		board->halfmoves = stack[4];
+		board->ireversibleIndex = stack[5];
 		board->posibleEnPassant = enpassantstack;
 		if (eval > alfa) 
 		{
 			alfa = eval;
-			ttMove = moves[i];
+			bestMove = moves[i];
 		}
 		if (alfa >= beta) break;
 	}
@@ -357,32 +377,46 @@ int negaMax(Board* board, int depth, int alfa, int beta, int ply)
 	if (alfa <= originalAlpha) nodeType = upper;
 	else if (alfa >= beta) nodeType = lower;
 	else nodeType = exact;
-	TTStore(hash, depth, alfa, nodeType, ttMove);
+	TTStore(hash, depth, alfa, nodeType, bestMove);
 	return alfa;
 }
 
 Move movePicker(Board* board, int depth)
 {
+
+	unsigned __int64 hash = ZobristHash(board);
+	short int repetition = 0;
+	for (int i = board->repetitionMoves.size() - 1; i >= board->ireversibleIndex; i--) {
+		if (hash == board->repetitionMoves[i])
+		{
+			repetition += 1;
+			if (repetition >= 3) return Move(0,0,0);
+		}
+	}
+	if (board->halfmoves > 100) return Move(0, 0, 0);
 	std::vector<Move> moves;
-	int max = -999999;
+	int max = -MATE;
 	GenerateMoves(board, &moves);
+	if (moves.size() == 0) return Move(0, 0, 0);
 	mvv_lva(&moves);
+
 	Move ttMove(0, 0, 0);
 	int tteval;
-	unsigned __int64 hash = ZobristHash(board);
-	if (TTprobe(hash, depth, 999999,-999999, tteval, ttMove)) return ttMove;
+	if (TTprobe(hash, depth, -MATE,MATE, tteval, ttMove)) return ttMove;
 	
 	auto it = std::find(moves.begin(), moves.end(), ttMove);
 	if (it != moves.end()) std::swap(moves[0], *it);
 	
-	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	int stack[6] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen,board->halfmoves,board->ireversibleIndex };
 	unsigned __int64 enpassantstack = board->posibleEnPassant;
-	if (moves.size() == 0) return Move(-1, -1, -1);
-
 	Move bestmove = moves[0];
 	for (int i = 0; i < moves.size(); i++) {
 		makeMove(board, &moves[i]);
-		int eval = -negaMax(board, depth - 1, -999999, 999999,1);
+		unsigned __int64 newhash = ZobristHash(board);
+		board->repetitionMoves.push_back(newhash);
+		if (moves[i].capture || moves[i].piece == 1) board->ireversibleIndex = board->repetitionMoves.size() - 1;
+		int eval = -negaMax(board, depth - 1, -MATE, -max,1);
+		board->repetitionMoves.pop_back();
 		if (eval > max)
 		{
 			max = eval;
@@ -393,6 +427,8 @@ Move movePicker(Board* board, int depth)
 		board->whiteCastleQueen = stack[1];
 		board->blackCastleKing = stack[2];
 		board->blackCastleQueen = stack[3];
+		board->halfmoves = stack[4];
+		board->ireversibleIndex = stack[5];
 		board->posibleEnPassant = enpassantstack;
 	}
 	TTStore(hash,depth,max,exact,bestmove);
@@ -400,19 +436,37 @@ Move movePicker(Board* board, int depth)
 }
 
 int quiescence(Board* board, int alfa, int beta, int depth,int ply) {
+	unsigned __int64 hash = ZobristHash(board);
+	short int repetition = 0;
+	for (int i = board->repetitionMoves.size() - 1; i >= board->ireversibleIndex; i--) {
+		if (hash == board->repetitionMoves[i])
+		{
+			repetition += 1;
+			if (repetition >= 3) return 0;
+		}
+	}
 	std::vector<Move> moves;
 	GenerateCaptures(board, &moves);
+	if (board->halfmoves > 100) return 0;
+	if (moves.size() == 0 || depth <= 0)
+	{
+		GenerateMoves(board, &moves);
+		if (moves.size() == 0) {
+			if (CheckCheks(board) != FULL) return -MATE + ply;
+			else return 0;
+		}
+		else return evaluate(board);
+
+	}
 	mvv_lva(&moves);
-	if (moves.size() == 0 || depth == 0) return evaluate(board);
 	int tteval = 0;
 	Move ttMove = Move(0, 0, 0);
-	unsigned int hash = ZobristHash(board);
 
 	auto it = std::find(moves.begin(), moves.end(), ttMove);
 	if (it != moves.end()) std::swap(moves[0], *it);
 
 	if (TTprobe(hash, depth, alfa, beta, tteval, ttMove)) return tteval;
-	int stack[4] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen };
+	int stack[5] = { board->whiteCastleKing,board->whiteCastleQueen,board->blackCastleKing,board->blackCastleQueen,board->halfmoves };
 	unsigned __int64 enpassantstack = board->posibleEnPassant;
 	for (int i = 0; i < moves.size(); i++) {
 		makeMove(board, &moves[i]);
@@ -422,6 +476,7 @@ int quiescence(Board* board, int alfa, int beta, int depth,int ply) {
 		board->whiteCastleQueen = stack[1];
 		board->blackCastleKing = stack[2];
 		board->blackCastleQueen = stack[3];
+		board->halfmoves = stack[4];
 		board->posibleEnPassant = enpassantstack;
 		if (eval > alfa) alfa = eval;
 		if (alfa >= beta) break;
@@ -441,29 +496,27 @@ int mvv_lvaTable[6][6] = {
 void mvv_lva(std::vector<Move>* moves) {
 	if (moves->size() == 0) return;
 	int i = 1;
-	int v = 5;
-	int a = 1;
-	std::vector<Move> newmoves;
-	newmoves.push_back((*moves)[0]);
+	std::vector<Move> newMoves;
+	newMoves.push_back((*moves)[0]);
 	while (i < moves->size())
 	{
 		int x = 0;
 		int captureValue = mvv_lvaTable[(*moves)[i].capture][(*moves)[i].piece];
 		bool flag = false;
-		while (x < newmoves.size()) {
-			if (captureValue > mvv_lvaTable[newmoves[x].capture][newmoves[x].piece])
+		while (x < newMoves.size()) {
+			if (captureValue > mvv_lvaTable[newMoves[x].capture][newMoves[x].piece])
 			{
-				newmoves.insert(newmoves.begin() + x, (*moves)[i]);
+				newMoves.insert(newMoves.begin() + x, (*moves)[i]);
 				flag = true;
 				break;
 			}
 
 			else x++;
 		}
-		if (!flag) newmoves.push_back((*moves)[i]);
+		if (!flag) newMoves.push_back((*moves)[i]);
 		i++;
 	}
-	(*moves) = newmoves;
+	(*moves) = newMoves;
 }
 
 Move interativeDeepening(Board* board, int depth) {
@@ -471,5 +524,25 @@ Move interativeDeepening(Board* board, int depth) {
 	for (int i = 1; i <= depth; i++) {
 		bestMove = movePicker(board, i);
 	}
+	int eval = negaMax(board, 1, -MATE, MATE, 1);
+	if (bestMove == Move(0, 0, 0)) {
+		if (CheckCheks(board) != FULL) {
+			std::cout << "info score mate 0" << std::endl;
+			return bestMove;
+		}
+		else {
+			std::cout << "info score cp 0" << std::endl;
+			return bestMove;
+		}
+	}
+	if (abs(eval) >= MATE - 1000) {
+		int mate = (MATE - abs(eval) + 1) / 2;
+		if (eval > 0) std::cout << "info score mate " << mate << std::endl;
+		else std::cout << "info score mate -" << mate << std::endl;
+	}
+	else {
+		std::cout << "info score cp " << eval << std::endl;
+	}
+
 	return bestMove;
 }

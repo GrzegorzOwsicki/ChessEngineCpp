@@ -10,72 +10,73 @@ unsigned __int64 CheckCheks(Board* board)
 	unsigned __int64 allowedMoves = 0;
 	unsigned __int64 attackingPieces = 0;
 	unsigned __int64 attackNumber = 0;
-	int square = 0;
+	int sq = 0;
 
 	if (board->MoveWhite) {
 		king = board->whiteKing;
 		if (!(king & board->blackAllAttacks)) return FULL;
-		square = _tzcnt_u64(king);
+		sq = _tzcnt_u64(king);
 		enemyKnights = board->blackKnight;
 		enemyBishops = board->blackBishop;
 		enemyRooks = board->blackRook;
 		enemyQueens = board->blackQueen;
 
-		attackingPieces = WhitePawnAttacks[square] & board->blackPawn;
+		attackingPieces = WhitePawnAttacks[sq] & board->blackPawn;
 	}
 	else {
 		king = board->blackKing;
 		if (!(king & board->whiteAllAttacks)) return FULL;
-		square = _tzcnt_u64(king);
+		sq = _tzcnt_u64(king);
 		enemyKnights = board->whiteKnight;
 		enemyBishops = board->whiteBishop;
 		enemyRooks = board->whiteRook;
 		enemyQueens = board->whiteQueen;
 
-		attackingPieces = BlackPawnAttacks[square] & board->whitePawn;
+		attackingPieces = BlackPawnAttacks[sq] & board->whitePawn;
 	}
 
 	attackNumber += __popcnt64(attackingPieces);
 	if (attackNumber > 1) return 0;
 	else if (attackingPieces) allowedMoves |= attackingPieces;
 
-	attackingPieces = KnightAttacks[square] & enemyKnights;
+	attackingPieces = KnightAttacks[sq] & enemyKnights;
 	attackNumber += __popcnt64(attackingPieces);
 	if (attackNumber > 1) return 0;
 	else if (attackingPieces) allowedMoves |= attackingPieces;
 
-	unsigned __int64 index = (BishopMasks[square] & board->allPieces)*BishopMagic[square] >> bishopShift;
-	attackingPieces = BishopAttacks[square][index] & (enemyBishops | enemyQueens);
+	unsigned __int64 index = (BishopMasks[sq] & board->allPieces)*BishopMagic[sq] >> bishopShift;
+	attackingPieces = BishopAttacks[sq][index] & (enemyBishops | enemyQueens);
 	attackNumber += __popcnt64(attackingPieces);
 	if (attackNumber > 1) return 0;
 	else if (attackingPieces) {
-		unsigned __int64 attackerSquare = _tzcnt_u64(attackingPieces);
-		unsigned __int64 attackerIndex = ((BishopMasks[attackerSquare] & board->allPieces)*BishopMagic[attackerSquare]) >> bishopShift;
-		allowedMoves |= (BishopAttacks[attackerSquare][attackerIndex] & BishopAttacks[square][index]);
+		unsigned __int64 atSq = _tzcnt_u64(attackingPieces);
+		unsigned __int64 attackerIndex = ((BishopMasks[atSq] & board->allPieces)*BishopMagic[atSq]) >> bishopShift;
+		allowedMoves |= (BishopAttacks[atSq][attackerIndex] & BishopAttacks[sq][index]);
 		allowedMoves |= attackingPieces; 
 	}
 
-	index = (RookMasks[square] & board->allPieces) * RookMagic[square] >> rookShift;
-	attackingPieces = RookAttacks[square][index] & (enemyRooks | enemyQueens);
+	index = (RookMasks[sq] & board->allPieces) * RookMagic[sq] >> rookShift;
+	attackingPieces = RookAttacks[sq][index] & (enemyRooks | enemyQueens);
 	attackNumber += __popcnt64(attackingPieces);
 	if (attackNumber > 1) return 0;
 	else if (attackingPieces) {
-		unsigned __int64 attackerSquare = _tzcnt_u64(attackingPieces);
-		unsigned __int64 attackerIndex = ((RookMasks[attackerSquare] & board->allPieces) * RookMagic[attackerSquare]) >> rookShift;
-		allowedMoves |= (RookAttacks[attackerSquare][attackerIndex] & RookAttacks[square][index]);
+		unsigned __int64 atSq = _tzcnt_u64(attackingPieces);
+		unsigned __int64 attackerIndex = ((RookMasks[atSq] & board->allPieces) * RookMagic[atSq]) >> rookShift;
+		allowedMoves |= (RookAttacks[atSq][attackerIndex] & RookAttacks[sq][index]);
 		allowedMoves |= attackingPieces;
 	}
 
 	if (attackNumber == 1) return allowedMoves;
 	return FULL;
 }
-unsigned __int64 CheckSlidingPins(Board* board, unsigned __int64 piece,bool whoToMove)
+
+unsigned __int64 CheckSlidingPins(Board* board, unsigned __int64 piece)
 {
 	unsigned __int64 king;
 	unsigned __int64 enemyBishops;
 	unsigned __int64 enemyRooks;
 	unsigned __int64 enemyQueens;
-	if (whoToMove) {
+	if (board->MoveWhite) {
 		if (!(piece & board->blackSlidingAttacks)) 
 		{ 
 			return FULL; 
@@ -145,6 +146,7 @@ bool CheckEnPassantPin(Board* board, unsigned __int64 emptiedSquares)
 		possibleAttackers = (board->whiteRook | board->whiteQueen) & row4;
 		king = board->blackKing;
 	}
+	if (possibleAttackers == 0)return true;
 	int kingsquare = _tzcnt_u64(king);
 	unsigned __int64 tmp = RookMasks[kingsquare] & (board->allPieces ^ emptiedSquares);
 	tmp = tmp * RookMagic[kingsquare] >> rookShift;
@@ -152,6 +154,7 @@ bool CheckEnPassantPin(Board* board, unsigned __int64 emptiedSquares)
 	if(tmp&possibleAttackers) return false;
 	return true;
 }
+
 void GenerateKnightMoves(Board* board, std::vector<Move>* moves,unsigned __int64 legalmoves,bool quietscence)
 {
 	unsigned __int64 knights;
@@ -170,29 +173,25 @@ void GenerateKnightMoves(Board* board, std::vector<Move>* moves,unsigned __int64
 		enemyPieces = board->whitePieces;
 		enemykingsquare = _tzcnt_u64(board->whiteKing);
 	}
-	unsigned __int64 possibleChecks = KnightAttacks[enemykingsquare];
 	while (knights) {
 		unsigned __int64 piece = knights & (0ULL -knights);
 		unsigned __int64 cheks;
 
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, piece,board->MoveWhite)&legalmoves;
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, piece)&legalmoves;
 		if (allowedMoves == 0) {
 			knights ^= piece;
 			continue;
 		}
-		int square = _tzcnt_u64(piece);
+		int sq = _tzcnt_u64(piece);
 		
-		//unsigned __int64 uncoverline = CheckSlidingPins(board, piece, board->MoveWhite);
-		//cheks = possibleChecks | (uncoverline^attacks);
-		unsigned __int64 attacks = KnightAttacks[square] & (~myPieces) &allowedMoves;
+		unsigned __int64 attacks = KnightAttacks[sq] & (~myPieces) &allowedMoves;
 		
 		if (quietscence) attacks &= enemyPieces;
 		while (attacks) {
 			unsigned __int64 attack = attacks & (0ULL - attacks);
 			int dest = _tzcnt_u64(attack);
-			//unsigned __int 64check = attack & cheks;
-			if (attack & enemyPieces) moves->push_back(Move(square, dest, 2, indentifyCapture(board,attack)));
-			else moves->push_back(Move(square, dest, 2, 0));
+			if (attack & enemyPieces) moves->push_back(Move(sq, dest, 2, indentifyCapture(board,attack)));
+			else moves->push_back(Move(sq, dest, 2, 0));
 			attacks ^= attack;
 		}
 		knights ^= piece;
@@ -224,27 +223,24 @@ void GenerateKingMoves(Board* board, std::vector<Move>* moves, bool quietscence)
 		kingCastle = board->blackCastleKing;
 		queenCastle = board->blackCastleQueen;
 	}
-	//unsigned __int64 uncoverline = CheckSlidingPins(board,king,!board->MoveWhite);
-	//unsigned __int64 cheks = uncoverline ^ attacks;
-	int square = _tzcnt_u64(king);
-	attacks = KingAttacks[square] & ~(myPieces | enemyAttacks);
+	int sq = _tzcnt_u64(king);
+	attacks = KingAttacks[sq] & ~(myPieces | enemyAttacks);
 	if (quietscence) attacks &= enemyPieces;
 	while (attacks) {
 		unsigned __int64 attack = attacks & (0ULL -attacks);
 		int dest = _tzcnt_u64(attack);
-		//unsigned __int 64check = attack & cheks;
-		if (attack & enemyPieces) moves->push_back(Move(square, dest, 6, indentifyCapture(board, attack)));
-		else moves->push_back(Move(square, dest, 6, 0));
+		if (attack & enemyPieces) moves->push_back(Move(sq, dest, 6, indentifyCapture(board, attack)));
+		else moves->push_back(Move(sq, dest, 6, 0));
 		attacks ^= attack;
 	}
 
 	if (board->MoveWhite) {
-		if (kingCastle && !(board->allPieces & whiteCastleKingBetween) && !(board->blackAllAttacks & whiteCastleKingSafe)) moves->push_back(Move(square, 6, 6, 0, 0, 0, 1));
-		if (queenCastle && !(board->allPieces & whiteCastleQueenBetween) && !(board->blackAllAttacks & whiteCastleQueenSafe)) moves->push_back(Move(square, 2, 6, 0, 0, 0, 2));
+		if (kingCastle && !(board->allPieces & whiteCastleKingBetween) && !(board->blackAllAttacks & whiteCastleKingSafe)) moves->push_back(Move(sq, 6, 6, 0, 0, 0, 1));
+		if (queenCastle && !(board->allPieces & whiteCastleQueenBetween) && !(board->blackAllAttacks & whiteCastleQueenSafe)) moves->push_back(Move(sq, 2, 6, 0, 0, 0, 2));
 	}
 	if (!board->MoveWhite) {
-		if (kingCastle && !(board->allPieces & blackCastleKingBetween) && !(board->whiteAllAttacks & blackCastleKingSafe)) moves->push_back(Move(square, 62, 6, 0, 0, 0, 1));
-		if (queenCastle && !(board->allPieces & blackCastleQueenBetween) && !(board->whiteAllAttacks & blackCastleQueenSafe)) moves->push_back(Move(square, 58, 6, 0, 0, 0, 2));
+		if (kingCastle && !(board->allPieces & blackCastleKingBetween) && !(board->whiteAllAttacks & blackCastleKingSafe)) moves->push_back(Move(sq, 62, 6, 0, 0, 0, 1));
+		if (queenCastle && !(board->allPieces & blackCastleQueenBetween) && !(board->whiteAllAttacks & blackCastleQueenSafe)) moves->push_back(Move(sq, 58, 6, 0, 0, 0, 2));
 	}
 }
 
@@ -268,32 +264,24 @@ void GenerateBishopMoves(Board* board, std::vector<Move>* moves, unsigned __int6
 		enemyPieces = board->whitePieces;
 		enemykingsquare = _tzcnt_u64(board->whiteKing);
 	}
-	unsigned __int64 possiblechecks = BishopMasks[enemykingsquare] & board->allPieces;
-	possiblechecks = (possiblechecks * BishopMagic[enemykingsquare]) >> bishopShift;
-	possiblechecks = BishopAttacks[enemykingsquare][possiblechecks];
 
 	while (bishops) {
 		unsigned __int64 bishop = bishops & (0ULL-bishops);
-		int square = _tzcnt_u64(bishop);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board,bishop, board->MoveWhite)&legalmoves;
-		unsigned __int64 uncoverline = CheckSlidingPins(board, bishop, !board->MoveWhite);
-		unsigned __int64 checks = (uncoverline ^ bishop) | possiblechecks;
+		int sq = _tzcnt_u64(bishop);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board,bishop)&legalmoves;
 		if (allowedMoves == 0) {
 			bishops ^= bishop;
 			continue;
 		}
-		//unsigned __int64 uncoverline = CheckSlidingPins(board,king,!board->MoveWhite);
-		//unsigned __int64 cheks = uncoverline ^ attacks;
-		unsigned __int64 attacks = BishopMasks[square] & board->allPieces;
-		attacks = (attacks * BishopMagic[square]) >> bishopShift;
-		attacks = BishopAttacks[square][attacks] & (~myPieces) & allowedMoves;
+		unsigned __int64 attacks = BishopMasks[sq] & board->allPieces;
+		attacks = (attacks * BishopMagic[sq]) >> bishopShift;
+		attacks = BishopAttacks[sq][attacks] & (~myPieces) & allowedMoves;
 		if (quietscence) attacks &= enemyPieces;
 		while (attacks) {
 			unsigned __int64 attack = attacks & (0ULL - attacks);
 			int dest = _tzcnt_u64(attack);
-			//unsigned __int 64check = attack & cheks;
-			if (attack & enemyPieces) moves->push_back(Move(square, dest, pieceType, indentifyCapture(board, attack)));
-			else moves->push_back(Move(square, dest, pieceType));
+			if (attack & enemyPieces) moves->push_back(Move(sq, dest, pieceType, indentifyCapture(board, attack)));
+			else moves->push_back(Move(sq, dest, pieceType));
 			attacks ^= attack;
 		}
 		bishops ^= bishop;
@@ -319,25 +307,22 @@ void GenerateRookMoves(Board* board, std::vector<Move>* moves, unsigned __int64 
 	}
 	while (rooks) {
 		unsigned __int64 rook = rooks & (0ULL - rooks);
-		int square = _tzcnt_u64(rook);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, rook, board->MoveWhite) & legalmoves;
+		int sq = _tzcnt_u64(rook);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, rook) & legalmoves;
 		if (allowedMoves == 0) 
 		{
 			rooks ^= rook;
 			continue;
 		}
-		//unsigned __int64 uncoverline = CheckSlidingPins(board,king,!board->MoveWhite);
-		//unsigned __int64 cheks = uncoverline ^ attacks;
-		unsigned __int64 attacks = RookMasks[square] & board->allPieces;
-		attacks = (attacks * RookMagic[square]) >> rookShift;
-		attacks = RookAttacks[square][attacks] & (~myPieces) & allowedMoves;
+		unsigned __int64 attacks = RookMasks[sq] & board->allPieces;
+		attacks = (attacks * RookMagic[sq]) >> rookShift;
+		attacks = RookAttacks[sq][attacks] & (~myPieces) & allowedMoves;
 		if (quietscence) attacks &= enemyPieces;
 		while (attacks) {
 			unsigned __int64 attack = attacks & (0ULL - attacks);
 			int dest = _tzcnt_u64(attack);
-			//unsigned __int 64check = attack & cheks;
-			if (attack & enemyPieces) moves->push_back(Move(square, dest, pieceType, indentifyCapture(board, attack)));
-			else moves->push_back(Move(square, dest, pieceType));
+			if (attack & enemyPieces) moves->push_back(Move(sq, dest, pieceType, indentifyCapture(board, attack)));
+			else moves->push_back(Move(sq, dest, pieceType));
 			attacks ^= attack;
 		}
 		rooks ^= rook;
@@ -356,46 +341,46 @@ void GenerateWhitePawnmoves(Board* board, std::vector<Move>* moves, unsigned __i
 	while (pawns)
 	{
 		unsigned __int64 pawn = pawns & (0ULL - pawns);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn, board->MoveWhite) & legalmoves;
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn) & legalmoves;
 		if (allowedMoves == 0) {
 			pawns ^= pawn;
 			continue;
 		}
-		int square = _tzcnt_u64(pawn);
+		int sq = _tzcnt_u64(pawn);
 		if (!quietscence) {
 			if (!((pawn << 8) & board->allPieces)) {
 				unsigned __int64 tmp = pawn << 16;
 				int dest = _tzcnt_u64(tmp);
-				if ((pawn & row2) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) moves->push_back(Move(square, dest, 1, 0, 0, 2));
+				if ((pawn & row2) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) moves->push_back(Move(sq, dest, 1, 0, 0, 2));
 				tmp = pawn << 8;
 				dest = _tzcnt_u64(tmp);
 				if (tmp & allowedMoves) {
-					if (!(tmp & row8)) moves->push_back(Move(square, dest, 1));
+					if (!(tmp & row8)) moves->push_back(Move(sq, dest, 1));
 					else
 					{
-						moves->push_back(Move(square, dest, 1, 0, 2));
-						moves->push_back(Move(square, dest, 1, 0, 3));
-						moves->push_back(Move(square, dest, 1, 0, 4));
-						moves->push_back(Move(square, dest, 1, 0, 5));
+						moves->push_back(Move(sq, dest, 1, 0, 2));
+						moves->push_back(Move(sq, dest, 1, 0, 3));
+						moves->push_back(Move(sq, dest, 1, 0, 4));
+						moves->push_back(Move(sq, dest, 1, 0, 5));
 					}
 				}
 			}
 		}
-		unsigned __int64 captures = WhitePawnAttacks[square] & (board->blackPieces | board->posibleEnPassant) & allowedMoves;
+		unsigned __int64 captures = WhitePawnAttacks[sq] & (board->blackPieces | board->posibleEnPassant) & allowedMoves;
 		while (captures)
 		{
 			unsigned __int64 capture = captures & (0ULL - captures);
 			if (capture & board->posibleEnPassant) {
-				if (CheckEnPassantPin(board, pawn | (capture >> 8))) moves->push_back(Move(square, _tzcnt_u64(capture), 1, 1, 0, 1));
+				if (CheckEnPassantPin(board, pawn | (capture >> 8))) moves->push_back(Move(sq, _tzcnt_u64(capture), 1, 1, 0, 1));
 			}
-			else if (!(capture & row8) && (capture & board->blackPieces))moves->push_back(Move(square, _tzcnt_u64(capture), 1, indentifyCapture(board, capture)));
+			else if (!(capture & row8) && (capture & board->blackPieces))moves->push_back(Move(sq, _tzcnt_u64(capture), 1, indentifyCapture(board, capture)));
 			else if (capture & board->blackPieces){
 				int takenPiece  = indentifyCapture(board, capture);
 				int dest = _tzcnt_u64(capture);
-				moves->push_back(Move(square, dest, 1, takenPiece, 2, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 3, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 4, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 5, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 2, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 3, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 4, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 5, 0));
 			}
 			captures ^= capture;
 		}
@@ -409,46 +394,46 @@ void GenerateBlackPawnmoves(Board* board, std::vector<Move>* moves, unsigned __i
 	while (pawns)
 	{
 		unsigned __int64 pawn = pawns & (0ULL - pawns);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn, board->MoveWhite) & legalmoves;
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn) & legalmoves;
 		if (allowedMoves == 0) {
 			pawns ^= pawn;
 			continue;
 		}
-		int square = _tzcnt_u64(pawn);
+		int sq = _tzcnt_u64(pawn);
 		if (!quietscence) {
 			if (!((pawn >> 8) & board->allPieces)) {
 				unsigned __int64 tmp = pawn >> 16;
 				int dest = _tzcnt_u64(tmp);
-				if ((pawn & row7) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) moves->push_back(Move(square, dest, 1, 0, 0, 2));
+				if ((pawn & row7) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) moves->push_back(Move(sq, dest, 1, 0, 0, 2));
 				tmp = pawn >> 8;
 				dest = _tzcnt_u64(tmp);
 				if (tmp & allowedMoves) {
-					if (!(tmp & row1)) moves->push_back(Move(square, dest, 1));
+					if (!(tmp & row1)) moves->push_back(Move(sq, dest, 1));
 					else
 					{
-						moves->push_back(Move(square, dest, 1, 0, 2));
-						moves->push_back(Move(square, dest, 1, 0, 3));
-						moves->push_back(Move(square, dest, 1, 0, 4));
-						moves->push_back(Move(square, dest, 1, 0, 5));
+						moves->push_back(Move(sq, dest, 1, 0, 2));
+						moves->push_back(Move(sq, dest, 1, 0, 3));
+						moves->push_back(Move(sq, dest, 1, 0, 4));
+						moves->push_back(Move(sq, dest, 1, 0, 5));
 					}
 				}
 			}
 		}
-		unsigned __int64 captures = BlackPawnAttacks[square] & (board->whitePieces|board->posibleEnPassant) & allowedMoves;
+		unsigned __int64 captures = BlackPawnAttacks[sq] & (board->whitePieces|board->posibleEnPassant) & allowedMoves;
 		while (captures)
 		{
 			unsigned __int64 capture = captures & (0ULL - captures);
 			if (capture & board->posibleEnPassant) {
-				if (CheckEnPassantPin(board, (pawn | (capture << 8)))) moves->push_back(Move(square, _tzcnt_u64(capture), 1, 1, 0, 1));
+				if (CheckEnPassantPin(board, (pawn | (capture << 8)))) moves->push_back(Move(sq, _tzcnt_u64(capture), 1, 1, 0, 1));
 			}
-			else if (!(capture & row1) && (capture & board->whitePieces))moves->push_back(Move(square, _tzcnt_u64(capture), 1, indentifyCapture(board, capture), 0, 0));
+			else if (!(capture & row1) && (capture & board->whitePieces))moves->push_back(Move(sq, _tzcnt_u64(capture), 1, indentifyCapture(board, capture), 0, 0));
 			else if (capture&board->whitePieces){
 				int takenPiece = indentifyCapture(board, capture);
 				int dest = _tzcnt_u64(capture);
-				moves->push_back(Move(square, dest, 1, takenPiece, 2, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 3, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 4, 0));
-				moves->push_back(Move(square, dest, 1, takenPiece, 5, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 2, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 3, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 4, 0));
+				moves->push_back(Move(sq, dest, 1, takenPiece, 5, 0));
 			}
 			captures ^= capture;
 		}

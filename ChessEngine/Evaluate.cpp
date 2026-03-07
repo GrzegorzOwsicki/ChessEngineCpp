@@ -5,15 +5,8 @@ int evaluate(Board* board)
 	
 	unsigned __int64 legalmovesWhite = FULL;
 	unsigned __int64 legalmovesBlack = FULL;
-
-	if (board->MoveWhite) {
-		legalmovesWhite = CheckCheks(board);
-		if (!legalmovesWhite) return -MATE;
-	}
-	else {
-		legalmovesWhite = CheckCheks(board);
-		if (!legalmovesBlack) return -MATE;
-	}
+	if (board->MoveWhite) legalmovesWhite &= CheckCheks(board);
+	else legalmovesBlack &= CheckCheks(board);
 
 	short int wK = __popcnt64(board->whiteKing), 
 		wQ = PieceValue(board,board->whiteQueen,true),
@@ -37,7 +30,7 @@ int evaluate(Board* board)
 	positionalValue += positionValue(board->whiteBishop , WhiteBishopsValues);
 	positionalValue += positionValue(board->blackBishop , BlackBishopsValues);
 	positionalValue += positionValue(board->whiteKnight , KnightsValues);
-	positionalValue += positionValue(board->whiteKnight , KnightsValues);
+	positionalValue += positionValue(board->blackKnight , KnightsValues);
 	positionalValue += positionValue(board->whitePawn , WhitePawnValues);
 	positionalValue += positionValue(board->blackPawn, BlackPawnValues);
 	positionalValue += positionValue(board->whiteKing, WhiteKingValuesMiddle);
@@ -50,8 +43,8 @@ int evaluate(Board* board)
 		3*(wB + wN - bB - bN) +
 		1*(wP - bP);
 
-	if (board->MoveWhite && (CheckCheks(board) != FULL)) materialScore -= 1000;
-	else if (!board->MoveWhite && (CheckCheks(board) != FULL)) materialScore += 1000;
+	if (board->MoveWhite && (CheckCheks(board) == 0)) materialScore -= 1000;
+	else if (!board->MoveWhite && (CheckCheks(board) == 0)) materialScore += 1000;
 
 	int mobility = 0;
 	
@@ -67,20 +60,20 @@ int evaluate(Board* board)
 
 	int development = lightDevelopment(board);
 
-	return (100*materialScore + mobility + positionalValue+development)*whoToMove;
+	return (100*materialScore + 5*mobility + positionalValue+development)*whoToMove;
 }
 
 int KingMobility(Board* board)
 {
 	int mobility = 0;
 	unsigned __int64 king = board->whiteKing;
-	int square = _tzcnt_u16(king);
-	unsigned __int64 attacks = KingAttacks[square]&(~board->blackAllAttacks);
+	int sq = _tzcnt_u64(king);
+	unsigned __int64 attacks = KingAttacks[sq]&(~board->blackAllAttacks);
 	mobility += __popcnt64(attacks);
 
 	king = board->blackKing;
-	square = _tzcnt_u16(king);
-	attacks = KingAttacks[square] & (~board->blackAllAttacks);
+	sq = _tzcnt_u64(king);
+	attacks = KingAttacks[sq] & (~board->whiteAllAttacks);
 	mobility -= __popcnt64(attacks);
 	return mobility;
 }
@@ -92,10 +85,10 @@ int RookMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __int6
 	while (rooks)
 	{
 		unsigned __int64 rook = rooks & (0ULL - rooks);
-		int square = _tzcnt_u64(rook);
-		unsigned __int64 allowedmoves = CheckSlidingPins(board, rook, true)& whitelegalmoves;
-		unsigned __int64 rooktmp = ((RookMasks[square] & board->allPieces) * RookMagic[square]) >> rookShift;
-		rooktmp = RookAttacks[square][rooktmp] & allowedmoves;
+		int sq = _tzcnt_u64(rook);
+		unsigned __int64 allowedmoves = CheckSlidingPins(board, rook)& whitelegalmoves;
+		unsigned __int64 rooktmp = ((RookMasks[sq] & board->allPieces) * RookMagic[sq]) >> rookShift;
+		rooktmp = RookAttacks[sq][rooktmp] & allowedmoves;
 		mobility += __popcnt64(rooktmp);
 		rooks ^= rook;
 	}
@@ -104,10 +97,10 @@ int RookMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __int6
 	while (rooks)
 	{
 		unsigned __int64 rook = rooks & (0ULL - rooks);
-		int square = _tzcnt_u64(rook);
-		unsigned __int64 allowedmoves = CheckSlidingPins(board, rook, false) & blacklegalmoves;
-		unsigned __int64 rooktmp = ((RookMasks[square] & board->allPieces) * RookMagic[square]) >> rookShift;
-		rooktmp = RookAttacks[square][rooktmp] & allowedmoves;
+		int sq = _tzcnt_u64(rook);
+		unsigned __int64 allowedmoves = CheckSlidingPins(board, rook) & blacklegalmoves;
+		unsigned __int64 rooktmp = ((RookMasks[sq] & board->allPieces) * RookMagic[sq]) >> rookShift;
+		rooktmp = RookAttacks[sq][rooktmp] & allowedmoves;
 		mobility -= __popcnt64(rooktmp);
 		rooks ^= rook;
 	}
@@ -121,10 +114,10 @@ int BishopMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __in
 	while (bishops)
 	{
 		unsigned __int64 bishop = bishops & (0ULL - bishops);
-		int square = _tzcnt_u64(bishop);
-		unsigned __int64 allowedmoves = CheckSlidingPins(board, bishop, true) & whitelegalmoves;
-		unsigned __int64 bishoptmp = ((BishopMasks[square] & board->allPieces) * BishopMagic[square]) >> bishopShift;
-		bishoptmp = BishopAttacks[square][bishoptmp] & allowedmoves;
+		int sq = _tzcnt_u64(bishop);
+		unsigned __int64 allowedmoves = CheckSlidingPins(board, bishop) & whitelegalmoves;
+		unsigned __int64 bishoptmp = ((BishopMasks[sq] & board->allPieces) * BishopMagic[sq]) >> bishopShift;
+		bishoptmp = BishopAttacks[sq][bishoptmp] & allowedmoves;
 		mobility += __popcnt64(bishoptmp);
 		bishops ^= bishop;
 	}
@@ -133,10 +126,10 @@ int BishopMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __in
 	while (bishops)
 	{
 		unsigned __int64 bishop = bishops & (0ULL - bishops);
-		int square = _tzcnt_u64(bishop);
-		unsigned __int64 allowedmoves = CheckSlidingPins(board, bishop, false) & blacklegalmoves;
-		unsigned __int64 bishoptmp = ((BishopMasks[square] & board->allPieces) * BishopMagic[square]) >> bishopShift;
-		bishoptmp = BishopAttacks[square][bishoptmp] & allowedmoves;
+		int sq = _tzcnt_u64(bishop);
+		unsigned __int64 allowedmoves = CheckSlidingPins(board, bishop) & blacklegalmoves;
+		unsigned __int64 bishoptmp = ((BishopMasks[sq] & board->allPieces) * BishopMagic[sq]) >> bishopShift;
+		bishoptmp = BishopAttacks[sq][bishoptmp] & allowedmoves;
 		mobility -= __popcnt64(bishoptmp);
 		bishops ^= bishop;
 	}
@@ -149,18 +142,18 @@ int KnightMobility(Board* board,unsigned __int64 whitelegalmoves, unsigned __int
 	unsigned __int64 knights = board->whiteKnight;
 	while (knights) {
 		unsigned __int64 knight = knights & (0ULL - knights);
-		int square = _tzcnt_u64(knight);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, knight, true) & whitelegalmoves;
-		unsigned __int64 knightattacks = KnightAttacks[square] & allowedMoves;
+		int sq = _tzcnt_u64(knight);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, knight) & whitelegalmoves;
+		unsigned __int64 knightattacks = KnightAttacks[sq] & allowedMoves;
 		mobility += __popcnt64(knightattacks);
 		knights ^= knight;
 	}
 	knights = board->blackKnight;
 	while (knights) {
 		unsigned __int64 knight = knights & (0ULL - knights);
-		int square = _tzcnt_u64(knight);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, knight, false) & blacklegalmoves;
-		unsigned __int64 knightattacks = KnightAttacks[square] & allowedMoves;
+		int sq = _tzcnt_u64(knight);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, knight) & blacklegalmoves;
+		unsigned __int64 knightattacks = KnightAttacks[sq] & allowedMoves;
 		mobility -= __popcnt64(knightattacks);
 		knights ^= knight;
 	}
@@ -176,15 +169,15 @@ int PawnMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __int6
 	while (pawns)
 	{
 		unsigned __int64 pawn = pawns & (0ULL - pawns);
-		int square = _tzcnt_u64(pawn);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn, true);
+		int sq = _tzcnt_u64(pawn);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn);
 		if (!((pawn << 8) & board->allPieces)) {
 			unsigned __int64 tmp = pawn << 16;
 			if ((pawn & row2) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) mobility++;
 			mobility++;
 			if (pawn & row7) mobility += 2;
 		}
-		unsigned __int64 captures = WhitePawnAttacks[square] & (board->blackPieces | enpassant) & allowedMoves;
+		unsigned __int64 captures = WhitePawnAttacks[sq] & (board->blackPieces | enpassant) & allowedMoves;
 		while (captures)
 		{
 			unsigned __int64 capture = captures & (0ULL - captures);
@@ -203,15 +196,15 @@ int PawnMobility(Board* board, unsigned __int64 whitelegalmoves, unsigned __int6
 	while (pawns)
 	{
 		unsigned __int64 pawn = pawns & (0ULL - pawns);
-		int square = _tzcnt_u64(pawn);
-		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn, false);
+		int sq = _tzcnt_u64(pawn);
+		unsigned __int64 allowedMoves = CheckSlidingPins(board, pawn);
 		if (!((pawn >> 8) & board->allPieces)) {
 			unsigned __int64 tmp = pawn >> 16;
 			if ((pawn & row7) && (!(tmp & board->allPieces)) && (tmp & allowedMoves)) mobility--;
 			mobility--;
 			if (pawn & row2) mobility -= 2;
 		}
-		unsigned __int64 captures = BlackPawnAttacks[square] & (board->whitePieces | enpassant) & allowedMoves;
+		unsigned __int64 captures = BlackPawnAttacks[sq] & (board->whitePieces | enpassant) & allowedMoves;
 		while (captures)
 		{
 			unsigned __int64 capture = captures & (0ULL - captures);
@@ -234,8 +227,8 @@ int positionValue(unsigned __int64 pieces,  int* valueTable) {
 	while (pieces)
 	{
 		unsigned __int64 piece = pieces & (0ULL - pieces);
-		int square = _tzcnt_u64(piece);
-		value += valueTable[square];
+		int sq = _tzcnt_u64(piece);
+		value += valueTable[sq];
 		pieces ^= piece;
 	}
 	return value;
@@ -262,13 +255,13 @@ int PieceValue(Board* board, unsigned __int64 pieces, bool White)
 
 int lightDevelopment(Board* board){
 	int developmnetBonus = 0;
-	unsigned __int64 line = board->whiteBishop & board->whiteKnight;
+	unsigned __int64 line = board->whiteBishop | board->whiteKnight;
 	line &= row1;
 	short int  n = __popcnt64(line);
-	developmnetBonus -= n * 150;
-	line = board->blackBishop & board->blackKnight;
+	developmnetBonus -= n * 200;
+	line = board->blackBishop | board->blackKnight;
 	line &= row8;
 	n = __popcnt64(line);
-	developmnetBonus += n * 150;
+	developmnetBonus += n * 200;
 	return developmnetBonus;
 }

@@ -7,7 +7,7 @@
 
 
 unsigned __int64 CheckCheks(Board* board);
-unsigned __int64 CheckSlidingPins(Board* board,unsigned __int64 piece,bool whoToMove);
+unsigned __int64 CheckSlidingPins(Board* board,unsigned __int64 piece);
 bool CheckEnPassantPin(Board* board, unsigned __int64 emptiedSquares);
 void GenerateKnightMoves(Board* board,std::vector<Move>* moves ,unsigned __int64 legalmoves,bool quietscence = false);
 void GenerateKingMoves(Board* board, std::vector<Move>* moves, bool quietscence = false);
